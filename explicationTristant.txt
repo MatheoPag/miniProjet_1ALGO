@@ -1,0 +1,19 @@
+Prerequis -> creer un compte sur GitHub.
+
+1 - Installation de git sur ton Mac
+	- Ouvre le Terminal
+	- Tape `git --version`, si tu vois une version, c'est que tu as deja git alors passe au point 2, sinon continue.
+	- Tape `xcode-select --install` -> Une fenêtre va s’ouvrir pour installer les outils développeur Apple (Git est inclus dedans). 
+	- Quand c'est fini, vérifie que Git est bien installé avec `git --version`
+
+2 - Configurer ton identité Git
+	Tape : 
+	git config --global user.name "TonNom" -> celui que t'as mis sur GitHub
+	git config --global user.email "tonemail@exemple.com" -> celui que t'as mis sur GitHub
+
+	Puis tu peux vérifier:
+	git config --list
+
+3 - Clone le projet & Ajouter la clé d’accès GitHub a git. 
+	Je t'ai envoyer un token GitHub (une clé d’accès), copie la et fait ca :
+	git clone 
