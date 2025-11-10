@@ -1,0 +1,6 @@
+{
+    0 : "case vide",
+    1 : "joueur 1",
+    2 : "joueur 2",
+    3 : "fleche"
+}

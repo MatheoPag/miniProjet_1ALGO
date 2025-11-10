@@ -53,7 +53,8 @@ class Algorithmes:
         x, y = coordonnees
         return self._plateau[y][x] == self._player and self.pionPeutBouger(coordonnees)
 
-    def possibleMovementPion(self, curent, futur):
+    # sert pour le mouvement d'un pion et d'une fleche
+    def possibleCase(self, curent, futur):
         x0, y0 = curent
         x1, y1 = futur
         nb_pas_x = x1 - x0
@@ -93,6 +94,12 @@ class Algorithmes:
         x1, y1 = futur
         self._taille_plateau[y0][x0] = 0
         self._taille_plateau[y1][x1] = self._player
+
+    def placerFleche(self, case):
+        x_fleche, y_fleche = case
+        self._taille_plateau[y_fleche][x_fleche] = 3
+
+
 
 
 if __name__ == "__main__":
