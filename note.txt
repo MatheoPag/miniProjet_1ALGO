@@ -1,0 +1,4 @@
+12x12 :
+Reprise du motif du 10x10, étendu avec des zones neutres (0) au centre.
+Les 1 et 2 gardent la symétrie haut/bas, gauche/droite.
+

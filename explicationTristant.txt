@@ -1,19 +1,88 @@
-Prerequis -> creer un compte sur GitHub.
+
+Prerequis 	-> Creer un compte sur GitHub.
+		  	-> Creer un dossier sur ton PC ou tu vas accueillir tout les fichiers du projet
+
+########################################
+####### A faire la premiere fois #######
+########################################
 
 1 - Installation de git sur ton Mac
 	- Ouvre le Terminal
-	- Tape `git --version`, si tu vois une version, c'est que tu as deja git alors passe au point 2, sinon continue.
-	- Tape `xcode-select --install` -> Une fenêtre va s’ouvrir pour installer les outils développeur Apple (Git est inclus dedans). 
-	- Quand c'est fini, vérifie que Git est bien installé avec `git --version`
+	- Tape ```git --version```, si tu vois une version, c'est que tu as deja git alors passe au point 2, sinon continue.
+	- Tape ```xcode-select --install``` -> Une fenêtre va s’ouvrir pour installer les outils développeur Apple (Git est inclus dedans). 
+	- Quand c'est fini, vérifie que Git est bien installé avec ```git --version```
 
 2 - Configurer ton identité Git
 	Tape : 
-	git config --global user.name "TonNom" -> celui que t'as mis sur GitHub
-	git config --global user.email "tonemail@exemple.com" -> celui que t'as mis sur GitHub
+	```git config --global user.name "TonNom"``` -> celui que t'as mis sur GitHub
+	```git config --global user.email "tonemail@exemple.com"``` -> celui que t'as mis sur GitHub
 
 	Puis tu peux vérifier:
-	git config --list
+	```git config --list```
 
-3 - Clone le projet & Ajouter la clé d’accès GitHub a git. 
-	Je t'ai envoyer un token GitHub (une clé d’accès), copie la et fait ca :
-	git clone 
+3 - Clone le projet & Ajouter la clé d’accès GitHub a git.
+	Tres important : toujours dans ton terminal, vas dans le dossier que tu as creer sur ton pc ( cd Chemin/Vers/Ton/Dossier )
+	 
+	Tape :
+	(!) le point a la fin de la commande est important pour cloner dans le dossier actuel, sinon ça va recréer un dossier.
+	```git clone https://github.com/MatheoPag/miniProjet_1ALGO.git . ``` 	-> ca clone mon repo GitHub 	
+	Ensuite git va te demander :
+	```Username for 'https://github.com':``` -> ton-pseudo-github (celui que t'as mis sur GitHub, tu peux verifier sur ton compte, 
+	quand tu vas sur ton compte tu vas vois l'url https://github.com/TonPseudo, c'est le nom apres le '/'')
+	Il vas aussi te demander :
+	```Password for 'https://ton-pseudo-github@github.com':``` (ce n'est pas ton mot de passe mais le token, colle le ici)
+	Je t'ai envoyer un token GitHub (une clé d’accès), c'est ca. (Le token est secret, ne le partage pas ni ne le mets dans ton code.)
+
+	Ensuite mémoriser le token (pour ne pas le retaper à chaque fois):
+	Tape :
+	```git config --global credential.helper store``` -> ca stoque le token
+
+	Pour finir, met a jour le repo (ca sert a rien car le clone prend deja la derniere version, mais c’est conseillé):
+	```git pull```
+
+	Maintenant tu devrais voir un fichier qui s'appelle 'explicationTristant.txt'
+
+
+################################################
+####### Commande a retenir pour la suite #######
+################################################
+
+- Vérifie les fichiers modifiés (tes modif comparer a la version que t'as sur ton pc)
+	```git status```
+
+- Importe les possibles modifs que j'ai pu faire 
+ 	(!) Fais le tout le temps quand tu commences a travailler et si tu travailles longtemps -> toute les ~heures) :
+	```git pull```
+
+- Ajouter des nouveaux fichiers au repo 
+	```git add [fichier1], [fichier2]```
+	Ou plus facile: 
+	```git add .``` -> Ca ajoute tout ce qui est nouveau, sans ecraser le reste.
+
+- Creer un commit (Une description de ce que tu as changer) (!important a faire, tu ne pourras pas envoyer tes modifs sinon)
+	```git commit -m "message clair sur ce que tu as fait"```
+
+- Envoie tes modifs 
+	```git push```
+
+
+## Ces commandes sont bien a connaitre, mais honnêtement vscode le gere bien, voici comment faire avec vs 
+
+- Mettre à jour ton dossier (pull)
+Quand tu veux récupérer les dernières modifications :
+	1. Ouvre VS Code dans le dossier du projet.
+	2. A gauche, clique sur Source Control (icône branche Git).
+	3. Clique sur “Pull” (Dans la section Graph -> un icon de fleche qui pointe dans un cercle).
+	→ Ça met à jour ton dossier avec les changements du dépôt.
+
+- Sauvegarder tes changements (commit + push)
+Quand tu as modifié des fichiers et que tu veux les envoyer :
+	1. Clique sur Source Control (icône branche à gauche).
+	2. Tu verras les fichiers que tu as modifiés.
+	3. En haut, dans le champ “Message”, écris un court message qui decris ce que tu as modifier (ex : ajout de la page d’accueil).
+	4. Clique sur le bouton Commit juste au-dessus.
+	5. Ensuite, le boutton Commit deviendra Sync Changes, clique dessus.
+	→ Tes changements seront envoyés sur GitHub, et je les verrai.
+
+L'avantage de github c'est qu'on a un historique des versions,
+et on peut aller recuperer une ancienne version du projet si on a fait une mauvaise chose, donc pas de stresse. 
