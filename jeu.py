@@ -69,21 +69,105 @@ class Jeu:
 
     def page_jeu(self):
         """Crée la page du jeu"""
-        self.__w = self.__taille_case.get() * self.__algorithmes._taille_plateau
-        self.__h = self.__taille_case.get() * self.__algorithmes._taille_plateau
+        taille_case = self.__taille_case.get()
+        self.__w = taille_case * self.__algorithmes._taille_plateau
+        self.__h = taille_case * self.__algorithmes._taille_plateau
+        self.__status = "select"
+        self.__rayon = taille_case * 0.75
         self.__canvas = tk.Canvas(self.__jeu_frame)
-        self.__canvas.config(width = self.__w, height = self.__h ,highlightthickness=0, bd=0, bg="#000")
+        self.__canvas.config(width = self.__w, height = self.__h ,highlightthickness=1, bd=0, bg="#000")
         self.__canvas.pack()
+        self.__canvas.bind("<Button-1>", self.click)
+        self.__selected = ()
+        
+        self.updateGrid()
 
-        self.__player_label = tk.Label(self.__jeu_frame, text=f"Joueur : {self.__algorithmes._player}")
+        self.__playerText = tk.StringVar(value=f"Joueur : {self.__algorithmes._player}")
+        self.__player_label = tk.Label(self.__jeu_frame, textvariable=self.__playerText)
         self.__player_label.pack(pady=10)
-        self.__action = tk.IntVar(value="Select")
+        self.__action = tk.StringVar(value="Select")
         self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action)
         self.__action_label.pack()
         
         self.__root.geometry(f"{self.__w+60}x{self.__h+140}")
         self.__menu_frame.pack_forget()
         self.__jeu_frame.pack(padx=30, pady=30)
+
+    def click(self, event):
+        x = event.x // self.__taille_case.get()
+        y = event.y // self.__taille_case.get()
+        if self.__action.get() == "Select":
+            if self.__algorithmes.possiblePion((x,y)):
+                self.drawSelect((x, y))
+                self.__selected = (x, y)
+                # liste_case = self.__algorithmes.getCasesPossibles((x,y))
+                self.drawPossible((x,y))
+                self.__action.set("Move")
+
+        elif self.__action.get() == "Move":
+            if self.__algorithmes.possibleCase(self.__selected, (x, y)):
+                self.__algorithmes.deplacerPion(self.__selected, (x, y))
+                self.updateGrid()
+                self.__action.set("Fire")
+                self.drawPossible((x,y))
+                self.__selected = (x, y)
+
+        elif self.__action.get() == "Fire":
+            if self.__algorithmes.possibleCase(self.__selected, (x, y)):
+                self.__algorithmes.placerFleche((x,y))
+                self.__action.set("Select")
+                self.__algorithmes.changePlayer()
+                self.__playerText.set(f"Joueur : {self.__algorithmes._player}")
+                self.updateGrid()
+
+    def drawPossible(self, coordonnees):
+        x, y = coordonnees
+        liste = self.__algorithmes.getCasesPossibles(coordonnees)
+        taille_case = self.__taille_case.get()
+        marge = 6
+        for case in liste:
+            x = case[0] * taille_case
+            y = case[1] * taille_case
+
+            x1, y1 = x + marge, y + marge
+            x2, y2 = x + taille_case - marge, y + taille_case - marge
+
+            self.__canvas.create_line(x1, y1, x2, y2, fill="#9CFFFF", width=1)
+            self.__canvas.create_line(x1, y2, x2, y1, fill="#9CFFFF", width=1)
+
+    def drawSelect(self, coordonnees):
+        x, y = coordonnees
+        taille_case = self.__taille_case.get()
+        case = self.__algorithmes._plateau[y][x]
+        dico_color = {1 : "#0015FF", 2 : "#FF2A00"}
+        x1 = x * taille_case
+        y1 = y * taille_case
+        marge = (taille_case - self.__rayon) / 2
+        self.__canvas.create_oval(x1 + marge, y1 + marge, x1 + marge + self.__rayon, y1 + marge + self.__rayon, fill=dico_color[case], outline="#FFFFFF")
+
+    def updateGrid(self):
+        taille_case = self.__taille_case.get()
+        for ligne in range(self.__algorithmes._taille_plateau):
+            for col in range(self.__algorithmes._taille_plateau):
+                case = self.__algorithmes._plateau[ligne][col]
+                dico_color = {0 : "#000", 1 : "#0015FF", 2 : "#FF2A00", 3 : "#BFBFBF"}
+
+                start_r = (col*taille_case, ligne*taille_case)
+                end_r = (start_r[0]+taille_case, start_r[1]+taille_case)
+                self.__canvas.create_rectangle(start_r[0], start_r[1], end_r[0], end_r[1], fill="#000", outline="#787878")
+                
+                if case in [1, 2]: 
+                    marge = (taille_case - self.__rayon) / 2
+                    start_c = (col*taille_case+marge , ligne*taille_case+marge)
+                    end_c = (start_c[0]+self.__rayon, start_c[1]+self.__rayon)
+                    self.__canvas.create_oval(start_c[0], start_c[1], end_c[0], end_c[1], fill=dico_color[case])
+                if case == 3:
+                    marge = 6
+                    start_x = start_r[0] + marge, start_r[1] + marge
+                    end_x = start_r[0] + taille_case - marge, start_r[1] + taille_case - marge
+                    self.__canvas.create_line(start_x[0], start_x[1], end_x[0], end_x[1], fill="#288B00", width=2)
+                    self.__canvas.create_line(start_x[0], end_x[1], end_x[0], start_x[1], fill="#288B00", width=2)
+
 
 if __name__ == "__main__":
     Jeu()

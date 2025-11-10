@@ -32,8 +32,10 @@ class Algorithmes:
             if custom:
                 self._taille_plateau = len(lignes[0])
             for ligne in lignes:
-                plateau.append(list(ligne))
-
+                temp_ligne = []
+                for case in ligne :
+                    temp_ligne.append(int(case))
+                plateau.append(temp_ligne)
         return plateau
 
     def pionPeutBouger(self, coordonnees):
@@ -53,51 +55,39 @@ class Algorithmes:
         x, y = coordonnees
         return self._plateau[y][x] == self._player and self.pionPeutBouger(coordonnees)
 
+    def getCasesPossibles(self, coordonnees):
+        x0, y0 = coordonnees
+
+        directions = [(-1,-1), (-1,0), (-1,1),
+                      (0,-1),          (0,1),
+                      (1,-1), (1,0), (1,1)]
+        
+        cases_possibles = []
+
+        for dx, dy in directions:
+            x, y = x0 + dx, y0 + dy
+            while 0 <= x < self._taille_plateau and 0 <= y < self._taille_plateau:
+                if self._plateau[y][x] != 0:
+                    break
+                cases_possibles.append((x, y))
+                x += dx
+                y += dy
+
+        return cases_possibles
+    
     # sert pour le mouvement d'un pion et d'une fleche
     def possibleCase(self, curent, futur):
-        x0, y0 = curent
-        x1, y1 = futur
-        nb_pas_x = x1 - x0
-        nb_pas_y = y1 - y0
-
-        # si on ne bouge pas
-        if nb_pas_x == 0 and nb_pas_y == 0:
-            return False  
-        
-        # si on bouge dans une direction interdite 
-        # nb_pas_x == 0                     -> mouvement vertical
-        # nb_pas_y == 0                     -> mouvement horizontal 
-        # abs(nb_pas_x) == abs(nb_pas_y)    -> mouvement diagonale 
-        if not (nb_pas_x == 0 or nb_pas_y == 0 or abs(nb_pas_x) == abs(nb_pas_y)):
-            return False
-        
-        # determiner le pas unitaire pour chaque axe 
-        pas_uni_x = 0 if nb_pas_x == 0 else nb_pas_x // abs(nb_pas_x)
-        pas_uni_y = 0 if nb_pas_y == 0 else nb_pas_y // abs(nb_pas_y)
-        
-        # verifier si la case d'arrive est vide
-        if self._plateau[y1][x1] != 0:
-            return False
-        
-        # tester si chaque case sur le chemin est vide
-        x, y = x0 + pas_uni_x, y0 + pas_uni_y # on pass la case de depart
-        while (x, y) != (x1, y1):
-            if self._plateau[y][x] != 0:
-                return False
-            x += pas_uni_x
-            y += pas_uni_y
-
-        return True
+        return futur in self.getCasesPossibles(curent)
 
     def deplacerPion(self, curent, futur):
         x0, y0 = curent
         x1, y1 = futur
-        self._taille_plateau[y0][x0] = 0
-        self._taille_plateau[y1][x1] = self._player
+        self._plateau[y0][x0] = 0
+        self._plateau[y1][x1] = self._player
 
     def placerFleche(self, case):
         x_fleche, y_fleche = case
-        self._taille_plateau[y_fleche][x_fleche] = 3
+        self._plateau[y_fleche][x_fleche] = 3
     
     def rejouer(self):
         for y in range(self._taille_plateau):
@@ -106,8 +96,14 @@ class Algorithmes:
                     if self.pionPeutBouger((x, y)):
                        return True 
         return False
+    def changePlayer(self):
+        if self._player == 1:
+            self._player = 2
+        elif self._player == 2:
+            self._player = 1
 
 
 if __name__ == "__main__":
     # jeu = Algorithmes(None, "./test_import.txt")    # import de fichier
-    jeu = Algorithmes(14)                           # utiliser une config deja existante 
+    jeu = Algorithmes(6)                           # utiliser une config deja existante 
+    
