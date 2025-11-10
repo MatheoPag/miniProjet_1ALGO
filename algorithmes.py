@@ -98,8 +98,14 @@ class Algorithmes:
     def placerFleche(self, case):
         x_fleche, y_fleche = case
         self._taille_plateau[y_fleche][x_fleche] = 3
-
-
+    
+    def rejouer(self):
+        for y in range(self._taille_plateau):
+            for x in range(self._taille_plateau):
+                if self._plateau[y][x] in [1, 2]:
+                    if self.pionPeutBouger((x, y)):
+                       return True 
+        return False
 
 
 if __name__ == "__main__":
