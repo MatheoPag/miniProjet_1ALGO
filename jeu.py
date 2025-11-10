@@ -1,9 +1,10 @@
 from algorithmes import Algorithmes
-from tkinter import filedialog
 import tkinter as tk
+from tkinter import filedialog
+from tkinter import messagebox
+
 class Jeu:
     def __init__(self):
-        self.__taille_case = 30
         self.__root = tk.Tk()
         self.__root.title("Jeu de Walter Zamkauskas")
         self.__root.geometry("800x600")
@@ -72,8 +73,8 @@ class Jeu:
     def page_jeu(self):
         """Crée la page du jeu"""
         taille_case = self.__taille_case.get()
-        self.__w = taille_case * self.__algorithmes._taille_plateau
-        self.__h = taille_case * self.__algorithmes._taille_plateau
+        self.__w = taille_case * self.__algorithmes.getTaillePlateau()
+        self.__h = taille_case * self.__algorithmes.getTaillePlateau()
         self.__status = "select"
         self.__rayon = taille_case * 0.75
         self.__canvas = tk.Canvas(self.__jeu_frame)
@@ -84,7 +85,7 @@ class Jeu:
         
         self.updateGrid()
 
-        self.__playerText = tk.StringVar(value=f"Joueur : {self.__algorithmes._player}")
+        self.__playerText = tk.StringVar(value=f"Joueur : {self.__algorithmes.getPlayer()}")
         self.__player_label = tk.Label(self.__jeu_frame, textvariable=self.__playerText)
         self.__player_label.pack(pady=10)
         self.__action = tk.StringVar(value="Select")
@@ -95,34 +96,8 @@ class Jeu:
         self.__menu_frame.pack_forget()
         self.__jeu_frame.pack(padx=30, pady=30)
 
-    def click(self, event):
-        x = event.x // self.__taille_case.get()
-        y = event.y // self.__taille_case.get()
-        if self.__action.get() == "Select":
-            if self.__algorithmes.possiblePion((x,y)):
-                self.drawSelect((x, y))
-                self.__selected = (x, y)
-                # liste_case = self.__algorithmes.getCasesPossibles((x,y))
-                self.drawPossible((x,y))
-                self.__action.set("Move")
-
-        elif self.__action.get() == "Move":
-            if self.__algorithmes.possibleCase(self.__selected, (x, y)):
-                self.__algorithmes.deplacerPion(self.__selected, (x, y))
-                self.updateGrid()
-                self.__action.set("Fire")
-                self.drawPossible((x,y))
-                self.__selected = (x, y)
-
-        elif self.__action.get() == "Fire":
-            if self.__algorithmes.possibleCase(self.__selected, (x, y)):
-                self.__algorithmes.placerFleche((x,y))
-                self.__action.set("Select")
-                self.__algorithmes.changePlayer()
-                self.__playerText.set(f"Joueur : {self.__algorithmes._player}")
-                self.updateGrid()
-
     def drawPossible(self, coordonnees):
+        self.__canvas.delete("possible")
         x, y = coordonnees
         liste = self.__algorithmes.getCasesPossibles(coordonnees)
         taille_case = self.__taille_case.get()
@@ -134,13 +109,13 @@ class Jeu:
             x1, y1 = x + marge, y + marge
             x2, y2 = x + taille_case - marge, y + taille_case - marge
 
-            self.__canvas.create_line(x1, y1, x2, y2, fill="#9CFFFF", width=1)
-            self.__canvas.create_line(x1, y2, x2, y1, fill="#9CFFFF", width=1)
+            self.__canvas.create_line(x1, y1, x2, y2, fill="#9CFFFF", width=1, tags="possible")
+            self.__canvas.create_line(x1, y2, x2, y1, fill="#9CFFFF", width=1, tags="possible")
 
     def drawSelect(self, coordonnees):
         x, y = coordonnees
         taille_case = self.__taille_case.get()
-        case = self.__algorithmes._plateau[y][x]
+        case = self.__algorithmes.getPlateau((x,y))
         x1 = x * taille_case
         y1 = y * taille_case
         marge = (taille_case - self.__rayon) / 2
@@ -148,9 +123,9 @@ class Jeu:
 
     def updateGrid(self):
         taille_case = self.__taille_case.get()
-        for ligne in range(self.__algorithmes._taille_plateau):
-            for col in range(self.__algorithmes._taille_plateau):
-                case = self.__algorithmes._plateau[ligne][col]
+        for ligne in range(self.__algorithmes.getTaillePlateau()):
+            for col in range(self.__algorithmes.getTaillePlateau()):
+                case = self.__algorithmes.getPlateau((col, ligne))
 
                 start_r = (col*taille_case, ligne*taille_case)
                 end_r = (start_r[0]+taille_case, start_r[1]+taille_case)
@@ -167,7 +142,48 @@ class Jeu:
                     end_x = start_r[0] + taille_case - marge, start_r[1] + taille_case - marge
                     self.__canvas.create_line(start_x[0], start_x[1], end_x[0], end_x[1], fill="#288B00", width=2)
                     self.__canvas.create_line(start_x[0], end_x[1], end_x[0], start_x[1], fill="#288B00", width=2)
+    
+    def click(self, event):
+            x = event.x // self.__taille_case.get()
+            y = event.y // self.__taille_case.get()
+            if self.__action.get() == "Select":
+                if self.__algorithmes.possiblePion((x,y)):
+                    self.drawSelect((x, y))
+                    self.__selected = (x, y)
+                    self.drawPossible((x,y))
+                    self.__action.set("Move")
 
+            elif self.__action.get() == "Move":
+                if self.__algorithmes.possibleCase(self.__selected, (x, y)):
+                    self.__algorithmes.deplacerPion(self.__selected, (x, y))
+                    self.updateGrid()
+                    self.__action.set("Fire")
+                    self.drawPossible((x,y))
+                    self.__selected = (x, y)
+
+            elif self.__action.get() == "Fire":
+                if self.__algorithmes.possibleCase(self.__selected, (x, y)):
+                    self.__algorithmes.placerFleche((x,y))
+                    self.updateGrid()
+                if self.__algorithmes.rejouer():
+                    self.__action.set("Select")
+                    self.__algorithmes.setPlayer()
+                    self.__playerText.set(f"Joueur : {self.__algorithmes.getPlayer()}")
+                else :
+                    self.finish()
+
+    def finish(self):
+        winner = self.__algorithmes.getOtherPlayer()
+        messagebox.showinfo(parent=self.__root, message=f"Winner {winner}")
+        replay = messagebox.askyesno(parent=self.__root, message=f"Do you want to replay ?")
+        if replay:
+            self.__algorithmes.setPlateau(self.__algorithmes.initPlateau())
+            self.__algorithmes.setPlayer(1)
+            self.__playerText.set(f"Joueur : {self.__algorithmes.getPlayer()}")
+
+            self.updateGrid()
+        else : 
+            self.__root.quit()
 
 if __name__ == "__main__":
     Jeu()

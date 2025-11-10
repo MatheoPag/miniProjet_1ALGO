@@ -1,23 +1,44 @@
+from copy import deepcopy
+
 class Algorithmes:
     def __init__(self, taille_plateau, custom=None):
         self._taille_plateau = taille_plateau
-        self._plateau = self.getPlateau(taille_plateau, custom)
+        self.__custom = custom
+        self._plateau = self.initPlateau()
         self._player = 1
-        self.afficher_CLI()
     
     def afficher_CLI(self):
         for ligne in self._plateau:
             print(ligne)
     
-    def getPlateau(self, taille_plateau, custom):
+    def getTaillePlateau(self):
+        return self._taille_plateau
+
+    def getPlayer(self):
+        return self._player
+
+    def getOtherPlayer(self):
+        if self._player == 1:
+            return 2
+        elif self._player == 2:
+            return 1
+        
+    def setPlayer(self, value=None):
+        if value:
+            self._player = value
+        else :
+            newPlayer = self.getOtherPlayer()
+            self._player = newPlayer
+
+    def initPlateau(self):
         tailles_autorisees = [6, 8, 10, 12, 14]
         plateau = []
 
-        if custom :
-            nom_fichier = custom
+        if self.__custom :
+            nom_fichier = self.__custom
         else :
-            if taille_plateau not in tailles_autorisees:
-                raise ValueError(f"Taille de plateau invalide : {taille_plateau}. Choisir parmi {tailles_autorisees}.")
+            if self._taille_plateau not in tailles_autorisees:
+                raise ValueError(f"Taille de plateau invalide : {self._taille_plateau}. Choisir parmi {tailles_autorisees}.")
             dico = {
                 6: "six",
                 8: "huit",
@@ -25,11 +46,11 @@ class Algorithmes:
                 12: "douze",
                 14: "quatorze"
             }
-            nom_fichier = f"./config/{dico[taille_plateau]}.txt"
+            nom_fichier = f"./config/{dico[self._taille_plateau]}.txt"
         
         with open(nom_fichier, "r") as fichier:
             lignes = [ligne.strip() for ligne in fichier]
-            if custom:
+            if self.__custom:
                 self._taille_plateau = len(lignes[0])
             for ligne in lignes:
                 temp_ligne = []
@@ -37,6 +58,16 @@ class Algorithmes:
                     temp_ligne.append(int(case))
                 plateau.append(temp_ligne)
         return plateau
+
+    def setPlateau(self, plateau):
+        self._plateau = plateau
+
+    def getPlateau(self, coordonnees=None):
+        if coordonnees :
+            x, y = coordonnees
+            return self._plateau[y][x]
+        else : 
+            return deepcopy(self._plateau)
 
     def pionPeutBouger(self, coordonnees):
         x0, y0 = coordonnees
@@ -76,11 +107,11 @@ class Algorithmes:
         return cases_possibles
     
     # sert pour le mouvement d'un pion et d'une fleche
-    def possibleCase(self, curent, futur):
-        return futur in self.getCasesPossibles(curent)
+    def possibleCase(self, current, futur):
+        return futur in self.getCasesPossibles(current)
 
-    def deplacerPion(self, curent, futur):
-        x0, y0 = curent
+    def deplacerPion(self, current, futur):
+        x0, y0 = current
         x1, y1 = futur
         self._plateau[y0][x0] = 0
         self._plateau[y1][x1] = self._player
@@ -92,15 +123,12 @@ class Algorithmes:
     def rejouer(self):
         for y in range(self._taille_plateau):
             for x in range(self._taille_plateau):
-                if self._plateau[y][x] in [1, 2]:
+                if self._plateau[y][x] == self._player:
                     if self.pionPeutBouger((x, y)):
                        return True 
         return False
-    def changePlayer(self):
-        if self._player == 1:
-            self._player = 2
-        elif self._player == 2:
-            self._player = 1
+    
+    
 
 
 if __name__ == "__main__":
