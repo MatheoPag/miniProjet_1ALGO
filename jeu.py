@@ -8,6 +8,8 @@ class Jeu:
         self.__root.title("Jeu de Walter Zamkauskas")
         self.__root.geometry("800x600")
 
+        self.dico_color = {0 : "#000", 1 : "#0015FF", 2 : "#FF2A00", 3 : "#BFBFBF"}
+
         self.__taille_case = tk.IntVar(value=30)
         self.__algorithmes = None
 
@@ -139,18 +141,16 @@ class Jeu:
         x, y = coordonnees
         taille_case = self.__taille_case.get()
         case = self.__algorithmes._plateau[y][x]
-        dico_color = {1 : "#0015FF", 2 : "#FF2A00"}
         x1 = x * taille_case
         y1 = y * taille_case
         marge = (taille_case - self.__rayon) / 2
-        self.__canvas.create_oval(x1 + marge, y1 + marge, x1 + marge + self.__rayon, y1 + marge + self.__rayon, fill=dico_color[case], outline="#FFFFFF")
+        self.__canvas.create_oval(x1 + marge, y1 + marge, x1 + marge + self.__rayon, y1 + marge + self.__rayon, fill=self.dico_color[case], outline="#FFFFFF")
 
     def updateGrid(self):
         taille_case = self.__taille_case.get()
         for ligne in range(self.__algorithmes._taille_plateau):
             for col in range(self.__algorithmes._taille_plateau):
                 case = self.__algorithmes._plateau[ligne][col]
-                dico_color = {0 : "#000", 1 : "#0015FF", 2 : "#FF2A00", 3 : "#BFBFBF"}
 
                 start_r = (col*taille_case, ligne*taille_case)
                 end_r = (start_r[0]+taille_case, start_r[1]+taille_case)
@@ -160,7 +160,7 @@ class Jeu:
                     marge = (taille_case - self.__rayon) / 2
                     start_c = (col*taille_case+marge , ligne*taille_case+marge)
                     end_c = (start_c[0]+self.__rayon, start_c[1]+self.__rayon)
-                    self.__canvas.create_oval(start_c[0], start_c[1], end_c[0], end_c[1], fill=dico_color[case])
+                    self.__canvas.create_oval(start_c[0], start_c[1], end_c[0], end_c[1], fill=self.dico_color[case])
                 if case == 3:
                     marge = 6
                     start_x = start_r[0] + marge, start_r[1] + marge
