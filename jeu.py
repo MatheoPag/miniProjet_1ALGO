@@ -69,11 +69,21 @@ class Jeu:
 
     def page_jeu(self):
         """Crée la page du jeu"""
-        self.__info_label = tk.Label(self.__jeu_frame, text=f"Page de jeu\nTaille : {self.__algorithmes._taille_plateau}\nTaille des case : {self.__taille_case.get()}")
-        self.__info_label.pack(pady=10)
+        self.__w = self.__taille_case.get() * self.__algorithmes._taille_plateau
+        self.__h = self.__taille_case.get() * self.__algorithmes._taille_plateau
+        self.__canvas = tk.Canvas(self.__jeu_frame)
+        self.__canvas.config(width = self.__w, height = self.__h ,highlightthickness=0, bd=0, bg="#000")
+        self.__canvas.pack()
+
+        self.__player_label = tk.Label(self.__jeu_frame, text=f"Joueur : {self.__algorithmes._player}")
+        self.__player_label.pack(pady=10)
+        self.__action = tk.IntVar(value="Select")
+        self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action)
+        self.__action_label.pack()
         
+        self.__root.geometry(f"{self.__w+60}x{self.__h+140}")
         self.__menu_frame.pack_forget()
-        self.__jeu_frame.pack()
+        self.__jeu_frame.pack(padx=30, pady=30)
 
 if __name__ == "__main__":
     Jeu()
