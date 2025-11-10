@@ -58,12 +58,12 @@ class Jeu:
     
     def importer_fichier(self):
         """Ouvre une boîte de dialogue pour choisir un fichier"""
-        file_path = filedialog.askopenfilename(
+        chemin_fichier = filedialog.askopenfilename(
             title="Importer un plateau",
             filetypes=[("Fichiers texte", "*.txt")]
         )
-        if file_path:
-            self.__algorithmes = Algorithmes(None, file_path)
+        if chemin_fichier:
+            self.__algorithmes = Algorithmes(None, chemin_fichier)
             self.page_jeu()
 
     def lancer_jeu(self, t):
@@ -92,7 +92,10 @@ class Jeu:
         self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action)
         self.__action_label.pack()
         
-        self.__root.geometry(f"{self.__w+60}x{self.__h+140}")
+        boutonImport = tk.Button(self.__jeu_frame, text="Sauvegarder", command=self.exportPartie)
+        boutonImport.pack(pady=3)
+        
+        self.__root.geometry(f"{self.__w+60}x{self.__h+160}")
         self.__menu_frame.pack_forget()
         self.__jeu_frame.pack(padx=30, pady=30)
 
@@ -184,6 +187,24 @@ class Jeu:
             self.updateGrid()
         else : 
             self.__root.quit()
+    
+    def exportPartie(self):
+        chemin_fichier = filedialog.asksaveasfilename(
+        defaultextension=".txt",
+        filetypes=[("Fichiers texte", "*.txt")],
+        title="Enregistrer le plateau sous..."
+        )
+
+        if chemin_fichier :
+            with open(chemin_fichier, "w") as f:
+                for ligne in self.__algorithmes.getPlateau():
+                    temp_ligne = ""
+                    for case in ligne :
+                        temp_ligne += str(case)
+                    f.write(temp_ligne + "\n")
+
+            self.__root.quit()
+
 
 if __name__ == "__main__":
     Jeu()

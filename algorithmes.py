@@ -4,8 +4,8 @@ class Algorithmes:
     def __init__(self, taille_plateau, custom=None):
         self._taille_plateau = taille_plateau
         self.__custom = custom
-        self._plateau = self.initPlateau()
         self._player = 1
+        self._plateau = self.initPlateau()
     
     def afficher_CLI(self):
         for ligne in self._plateau:
@@ -57,6 +57,19 @@ class Algorithmes:
                 for case in ligne :
                     temp_ligne.append(int(case))
                 plateau.append(temp_ligne)
+        
+        compteur_fleche = 0
+        for ligne in plateau:
+            for case in ligne:
+                print(case)
+                if case == 3:
+                    compteur_fleche += 1
+
+        if compteur_fleche % 2 == 0:
+            self._player = 1
+        else : 
+            self._player = 2
+
         return plateau
 
     def setPlateau(self, plateau):
@@ -126,10 +139,7 @@ class Algorithmes:
                 if self._plateau[y][x] == self._player:
                     if self.pionPeutBouger((x, y)):
                        return True 
-        return False
-    
-    
-
+        return False        
 
 if __name__ == "__main__":
     # jeu = Algorithmes(None, "./test_import.txt")    # import de fichier
