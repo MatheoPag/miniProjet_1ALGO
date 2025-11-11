@@ -11,3 +11,5 @@ Bonus :
 Animations visuelles et/ou sonores lors du déplacement des pions et des tirs.
 Mode de jeu individuel contre l'ordinateur, celui-ci jouant de façon aléatoire (ou intelligemment).
 Amélioration du graphisme en utilisant des images plutôt que des dessins sur un canvas.
+
+salut mon chinois
