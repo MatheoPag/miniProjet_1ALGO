@@ -104,7 +104,7 @@ class Jeu:
         x, y = coordonnees
         liste = self.__algorithmes.getCasesPossibles(coordonnees)
         taille_case = self.__taille_case.get()
-        marge = 6
+        marge = self.__taille_case.get()*0.65
         for case in liste:
             x = case[0] * taille_case
             y = case[1] * taille_case
@@ -112,8 +112,13 @@ class Jeu:
             x1, y1 = x + marge, y + marge
             x2, y2 = x + taille_case - marge, y + taille_case - marge
 
-            self.__canvas.create_line(x1, y1, x2, y2, fill="#9CFFFF", width=1, tags="possible")
-            self.__canvas.create_line(x1, y2, x2, y1, fill="#9CFFFF", width=1, tags="possible")
+            if self.__action.get() == "Move":
+                couleur = "#9CFFFF"
+            elif self.__action.get() == "Fire":
+                couleur = 'red'
+            else:
+                couleur = 'yellow'
+            self.__canvas.create_oval(x1, y1, x2, y2, fill=couleur, width=1, tags="possible")
 
     def drawSelect(self, coordonnees):
         x, y = coordonnees
@@ -153,8 +158,8 @@ class Jeu:
                 if self.__algorithmes.possiblePion((x,y)):
                     self.drawSelect((x, y))
                     self.__selected = (x, y)
-                    self.drawPossible((x,y))
                     self.__action.set("Move")
+                    self.drawPossible((x,y))
 
             elif self.__action.get() == "Move":
                 if self.__algorithmes.possibleCase(self.__selected, (x, y)):
