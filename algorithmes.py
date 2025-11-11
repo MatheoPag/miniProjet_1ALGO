@@ -61,7 +61,6 @@ class Algorithmes:
         compteur_fleche = 0
         for ligne in plateau:
             for case in ligne:
-                print(case)
                 if case == 3:
                     compteur_fleche += 1
 
