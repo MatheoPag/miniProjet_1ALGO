@@ -13,3 +13,5 @@ Mode de jeu individuel contre l'ordinateur, celui-ci jouant de façon aléatoire
 Amélioration du graphisme en utilisant des images plutôt que des dessins sur un canvas.
 
 salut mon chinois
+
+re 
