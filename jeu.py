@@ -212,11 +212,11 @@ class Jeu:
         self.gererClic(bot=pion_bot)
         
         # move 
-        destination_pion = self.__algorithmes.getDeplacementBot(pion_bot)
+        destination_pion = self.__algorithmes.getPlacementBot(pion_bot)
         self.gererClic(bot=destination_pion)
 
         # fire 
-        destination_fleche = self.__algorithmes.getPlacementFleche(destination_pion)
+        destination_fleche = self.__algorithmes.getPlacementBot(destination_pion)
         self.gererClic(bot=destination_fleche)
 
 

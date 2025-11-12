@@ -184,11 +184,9 @@ class Algorithmes:
             return choice(liste_pion_jouable)
 
 
-    def getDeplacementBot(self, actuel):
+    def getPlacementBot(self, actuel):
         return choice(self.getCasesPossibles(actuel))
 
-    def getPlacementFleche(self, actuel):
-        return choice(self.getCasesPossibles(actuel))
 
     def getGagnant(self):
         return self.__gagnant
