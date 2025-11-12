@@ -119,6 +119,14 @@ class Algorithmes:
 
         return cases_possibles
     
+    def getPionJoueur(self, joueur):
+        liste_pion = []
+        for y in range(self._taille_plateau):
+            for x in range(self._taille_plateau):
+                if self._plateau[y][x] == joueur:
+                    liste_pion.append((x, y))
+        return liste_pion
+    
     # sert pour le mouvement d'un pion et d'une fleche
     def possibleCase(self, current, futur):
         return futur in self.getCasesPossibles(current)

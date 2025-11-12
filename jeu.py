@@ -2,6 +2,7 @@ from algorithmes import Algorithmes
 import tkinter as tk
 from tkinter import filedialog
 from tkinter import messagebox
+from random import choice
 
 class Jeu:
     def __init__(self):
@@ -160,9 +161,7 @@ class Jeu:
                     self.__canvas.create_line(start_x[0], end_x[1], end_x[0], start_x[1], fill="#288B00", width=2)
     
     def click(self, event=None, bot=None):
-            bot_turn = self.__bot.get() and self.__algorithmes.getPlayer() == 2
-
-            if event and bot_turn:
+            if event and self.__bot.get() and self.__algorithmes.getPlayer() == 2:
                 return
             
             if event:
@@ -170,7 +169,6 @@ class Jeu:
                 y = event.y // self.__taille_case.get()
             if bot:
                 x, y = bot
-                print(f"x, y = {x}, {y}")
 
             if self.__action.get() == "Select":
                 if self.__algorithmes.possiblePion((x,y)):
@@ -186,7 +184,6 @@ class Jeu:
                     self.__action.set("Fire")
                     self.drawPossible((x,y))
                     self.__selected = (x, y)
-                    print(self.__selected)
 
             elif self.__action.get() == "Fire":
                 if self.__algorithmes.possibleCase(self.__selected, (x, y)):
@@ -197,15 +194,28 @@ class Jeu:
                         self.__action.set("Select")
                         self.__playerText.set(f"Joueur : {self.__algorithmes.getPlayer()}")
 
-                        print(f"bot ? : {bot_turn} ")
-                        if bot_turn :
+                        if self.__bot.get() and self.__algorithmes.getPlayer() == 2 :
                             self.botTurn()
                     else :
                         self.finish()
     
-    def botTurn(self):
-        print("test")
-        self.click(bot=(5,5))
+    def botTurn(self):        
+        # select 
+        liste_pion_jouable = [coordonnees for coordonnees in self.__algorithmes.getPionJoueur(2) if self.__algorithmes.pionPeutBouger(coordonnees)]
+        
+        if len(liste_pion_jouable) > 0:
+            pion = choice(liste_pion_jouable)
+            self.click(bot=pion)
+        
+        # move 
+        destination_pion = choice(self.__algorithmes.getCasesPossibles(pion))
+        self.click(bot=destination_pion)
+
+        # fleche 
+        destination_fleche = choice(self.__algorithmes.getCasesPossibles(destination_pion))
+        self.click(bot=destination_fleche)
+        
+
 
     def finish(self):
         messagebox.showinfo(parent=self.__root, message=f"Winner {self.__algorithmes.getGagnant()}")
@@ -215,7 +225,6 @@ class Jeu:
             self.__algorithmes.setPlayer(1)
             self.__action.set("Select")
             self.__playerText.set(f"Joueur : {self.__algorithmes.getPlayer()}")
-
 
             self.updateGrid()
         else : 
