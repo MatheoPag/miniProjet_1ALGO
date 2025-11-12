@@ -10,7 +10,7 @@ class Jeu:
         self.__root.title("Jeu de Walter Zamkauskas")
         self.__root.geometry("800x600")
 
-        self.dico_color = {0 : "#000", 1 : "#0015FF", 2 : "#FF2A00", 3 : "#BFBFBF"}
+        self.dico_couleur = {0 : "#000", 1 : "#0015FF", 2 : "#FF2A00", 3 : "#BFBFBF"}
 
         self.__taille_case = tk.IntVar(value=30)
         self.__algorithmes = None
@@ -83,20 +83,20 @@ class Jeu:
     def page_jeu(self):
         """Crée la page du jeu"""
         taille_case = self.__taille_case.get()
-        self.__w = taille_case * self.__algorithmes.getTaillePlateau()
-        self.__h = taille_case * self.__algorithmes.getTaillePlateau()
+        self.__largeur = taille_case * self.__algorithmes.getTaillePlateau()
+        self.__hauteur = taille_case * self.__algorithmes.getTaillePlateau()
         self.__rayon = taille_case * 0.75
         self.__canvas = tk.Canvas(self.__jeu_frame)
-        self.__canvas.config(width = self.__w, height = self.__h ,highlightthickness=1, bd=0, bg="#000")
+        self.__canvas.config(width = self.__largeur, height = self.__hauteur ,highlightthickness=1, bd=0, bg="#000")
         self.__canvas.pack()
-        self.__canvas.bind("<Button-1>", self.click)
-        self.__selected = ()
+        self.__canvas.bind("<Button-1>", self.gererClic)
+        self.__selection = ()
         
-        self.updateGrid()
+        self.MAJGrille()
 
-        self.__playerText = tk.StringVar(value=f"Joueur : {self.__algorithmes.getPlayer()}")
-        self.__player_label = tk.Label(self.__jeu_frame, textvariable=self.__playerText)
-        self.__player_label.pack(pady=10)
+        self.__joueurText = tk.StringVar(value=f"Joueur : {self.__algorithmes.getJoueur()}")
+        self.__joueur_label = tk.Label(self.__jeu_frame, textvariable=self.__joueurText)
+        self.__joueur_label.pack(pady=10)
         self.__action = tk.StringVar(value="Select")
         self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action)
         self.__action_label.pack()
@@ -104,11 +104,11 @@ class Jeu:
         boutonImport = tk.Button(self.__jeu_frame, text="Sauvegarder", command=self.exportPartie)
         boutonImport.pack(pady=3)
         
-        self.__root.geometry(f"{self.__w+60}x{self.__h+160}")
+        self.__root.geometry(f"{self.__largeur+60}x{self.__hauteur+160}")
         self.__menu_frame.pack_forget()
         self.__jeu_frame.pack(padx=30, pady=30)
 
-    def drawPossible(self, coordonnees):
+    def dessinerPossibles(self, coordonnees):
         self.__canvas.delete("possible")
         x, y = coordonnees
         liste = self.__algorithmes.getCasesPossibles(coordonnees)
@@ -129,16 +129,16 @@ class Jeu:
                 couleur = 'yellow'
             self.__canvas.create_oval(x1, y1, x2, y2, fill=couleur, width=1, tags="possible")
 
-    def drawSelect(self, coordonnees):
+    def dessinerSelection(self, coordonnees):
         x, y = coordonnees
         taille_case = self.__taille_case.get()
         case = self.__algorithmes.getPlateau((x,y))
         x1 = x * taille_case
         y1 = y * taille_case
         marge = (taille_case - self.__rayon) / 2
-        self.__canvas.create_oval(x1 + marge, y1 + marge, x1 + marge + self.__rayon, y1 + marge + self.__rayon, fill=self.dico_color[case], outline="#FFFFFF")
+        self.__canvas.create_oval(x1 + marge, y1 + marge, x1 + marge + self.__rayon, y1 + marge + self.__rayon, fill=self.dico_couleur[case], outline="#FFFFFF")
 
-    def updateGrid(self):
+    def MAJGrille(self):
         taille_case = self.__taille_case.get()
         for ligne in range(self.__algorithmes.getTaillePlateau()):
             for col in range(self.__algorithmes.getTaillePlateau()):
@@ -152,7 +152,7 @@ class Jeu:
                     marge = (taille_case - self.__rayon) / 2
                     start_c = (col*taille_case+marge , ligne*taille_case+marge)
                     end_c = (start_c[0]+self.__rayon, start_c[1]+self.__rayon)
-                    self.__canvas.create_oval(start_c[0], start_c[1], end_c[0], end_c[1], fill=self.dico_color[case])
+                    self.__canvas.create_oval(start_c[0], start_c[1], end_c[0], end_c[1], fill=self.dico_couleur[case])
                 if case == 3:
                     marge = 6
                     start_x = start_r[0] + marge, start_r[1] + marge
@@ -160,8 +160,8 @@ class Jeu:
                     self.__canvas.create_line(start_x[0], start_x[1], end_x[0], end_x[1], fill="#288B00", width=2)
                     self.__canvas.create_line(start_x[0], end_x[1], end_x[0], start_x[1], fill="#288B00", width=2)
     
-    def click(self, event=None, bot=None):
-            if event and self.__bot.get() and self.__algorithmes.getPlayer() == 2:
+    def gererClic(self, event=None, bot=None):
+            if event and self.__bot.get() and self.__algorithmes.getJoueur() == 2:
                 return
             
             if event:
@@ -171,62 +171,62 @@ class Jeu:
                 x, y = bot
 
             if self.__action.get() == "Select":
-                if self.__algorithmes.possiblePion((x,y)):
-                    self.drawSelect((x, y))
-                    self.__selected = (x, y)
+                if self.__algorithmes.pionJouable((x,y)):
+                    self.dessinerSelection((x, y))
+                    self.__selection = (x, y)
                     self.__action.set("Move")
-                    self.drawPossible((x,y))
+                    self.dessinerPossibles((x,y))
 
             elif self.__action.get() == "Move":
-                if self.__algorithmes.possibleCase(self.__selected, (x, y)):
-                    self.__algorithmes.deplacerPion(self.__selected, (x, y))
-                    self.updateGrid()
+                if self.__algorithmes.casePossible(self.__selection, (x, y)):
+                    self.__algorithmes.deplacerPion(self.__selection, (x, y))
+                    self.MAJGrille()
                     self.__action.set("Fire")
-                    self.drawPossible((x,y))
-                    self.__selected = (x, y)
+                    self.dessinerPossibles((x,y))
+                    self.__selection = (x, y)
 
             elif self.__action.get() == "Fire":
-                if self.__algorithmes.possibleCase(self.__selected, (x, y)):
+                if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.placerFleche((x,y))
-                    self.updateGrid()
+                    self.MAJGrille()
                     if self.__algorithmes.rejouer():
-                        self.__algorithmes.setPlayer()
+                        self.__algorithmes.setJoueur()
                         self.__action.set("Select")
-                        self.__playerText.set(f"Joueur : {self.__algorithmes.getPlayer()}")
+                        self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
 
-                        if self.__bot.get() and self.__algorithmes.getPlayer() == 2 :
-                            self.botTurn()
+                        if self.__bot.get() and self.__algorithmes.getJoueur() == 2 :
+                            self.tourBot()
                     else :
-                        self.finish()
+                        self.terminerPartie()
     
-    def botTurn(self):        
+    def tourBot(self):        
         # select 
-        liste_pion_jouable = [coordonnees for coordonnees in self.__algorithmes.getPionJoueur(2) if self.__algorithmes.pionPeutBouger(coordonnees)]
+        liste_pion_jouable = [coordonnees for coordonnees in self.__algorithmes.getPionsJoueur(2) if self.__algorithmes.pionPeutBouger(coordonnees)]
         
         if len(liste_pion_jouable) > 0:
             pion = choice(liste_pion_jouable)
-            self.click(bot=pion)
+            self.gererClic(bot=pion)
         
         # move 
         destination_pion = choice(self.__algorithmes.getCasesPossibles(pion))
-        self.click(bot=destination_pion)
+        self.gererClic(bot=destination_pion)
 
-        # fleche 
+        # fire 
         destination_fleche = choice(self.__algorithmes.getCasesPossibles(destination_pion))
-        self.click(bot=destination_fleche)
+        self.gererClic(bot=destination_fleche)
         
 
 
-    def finish(self):
-        messagebox.showinfo(parent=self.__root, message=f"Winner {self.__algorithmes.getGagnant()}")
-        replay = messagebox.askyesno(parent=self.__root, message=f"Do you want to replay ?")
-        if replay:
+    def terminerPartie(self):
+        messagebox.showinfo(parent=self.__root, message=f"Gagnant : {self.__algorithmes.getGagnant()}")
+        rejouer = messagebox.askyesno(parent=self.__root, message=f"Voulez vous rejouer ?")
+        if rejouer:
             self.__algorithmes.setPlateau(self.__algorithmes.initPlateau())
-            self.__algorithmes.setPlayer(1)
+            self.__algorithmes.setJoueur(1)
             self.__action.set("Select")
-            self.__playerText.set(f"Joueur : {self.__algorithmes.getPlayer()}")
+            self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
 
-            self.updateGrid()
+            self.MAJGrille()
         else : 
             self.__root.quit()
     

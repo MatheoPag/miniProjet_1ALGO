@@ -1,10 +1,10 @@
 from copy import deepcopy
 
 class Algorithmes:
-    def __init__(self, taille_plateau, custom=None):
+    def __init__(self, taille_plateau, fichier_personnalise=None):
         self._taille_plateau = taille_plateau
-        self.__custom = custom
-        self._player = 1
+        self.__fichier_personnalise = fichier_personnalise
+        self._joueur = 1
         self._plateau = self.initPlateau()
         self.__gagnant = 0
     
@@ -15,28 +15,28 @@ class Algorithmes:
     def getTaillePlateau(self):
         return self._taille_plateau
 
-    def getPlayer(self):
-        return self._player
+    def getJoueur(self):
+        return self._joueur
 
-    def getOtherPlayer(self):
-        if self._player == 1:
+    def getAutreJoueur(self):
+        if self._joueur == 1:
             return 2
-        elif self._player == 2:
+        elif self._joueur == 2:
             return 1
         
-    def setPlayer(self, value=None):
-        if value:
-            self._player = value
+    def setJoueur(self, valeur=None):
+        if valeur:
+            self._joueur = valeur
         else :
-            newPlayer = self.getOtherPlayer()
-            self._player = newPlayer
+            nouveauJoueur = self.getAutreJoueur()
+            self._joueur = nouveauJoueur
 
     def initPlateau(self):
         tailles_autorisees = [6, 8, 10, 12, 14]
         plateau = []
 
-        if self.__custom :
-            nom_fichier = self.__custom
+        if self.__fichier_personnalise :
+            nom_fichier = self.__fichier_personnalise
         else :
             if self._taille_plateau not in tailles_autorisees:
                 raise ValueError(f"Taille de plateau invalide : {self._taille_plateau}. Choisir parmi {tailles_autorisees}.")
@@ -51,7 +51,7 @@ class Algorithmes:
         
         with open(nom_fichier, "r") as fichier:
             lignes = [ligne.strip() for ligne in fichier]
-            if self.__custom:
+            if self.__fichier_personnalise:
                 self._taille_plateau = len(lignes[0])
             for ligne in lignes:
                 temp_ligne = []
@@ -66,9 +66,9 @@ class Algorithmes:
                     compteur_fleche += 1
 
         if compteur_fleche % 2 == 0:
-            self._player = 1
+            self._joueur = 1
         else : 
-            self._player = 2
+            self._joueur = 2
 
         return plateau
 
@@ -95,9 +95,9 @@ class Algorithmes:
                     return True
         return False
                 
-    def possiblePion(self, coordonnees):
+    def pionJouable(self, coordonnees):
         x, y = coordonnees
-        return self._plateau[y][x] == self._player and self.pionPeutBouger(coordonnees)
+        return self._plateau[y][x] == self._joueur and self.pionPeutBouger(coordonnees)
 
     def getCasesPossibles(self, coordonnees):
         x0, y0 = coordonnees
@@ -119,7 +119,7 @@ class Algorithmes:
 
         return cases_possibles
     
-    def getPionJoueur(self, joueur):
+    def getPionsJoueur(self, joueur):
         liste_pion = []
         for y in range(self._taille_plateau):
             for x in range(self._taille_plateau):
@@ -128,44 +128,39 @@ class Algorithmes:
         return liste_pion
     
     # sert pour le mouvement d'un pion et d'une fleche
-    def possibleCase(self, current, futur):
-        return futur in self.getCasesPossibles(current)
+    def casePossible(self, actuel, futur):
+        return futur in self.getCasesPossibles(actuel)
 
-    def deplacerPion(self, current, futur):
-        x0, y0 = current
+    def deplacerPion(self, actuel, futur):
+        x0, y0 = actuel
         x1, y1 = futur
         self._plateau[y0][x0] = 0
-        self._plateau[y1][x1] = self._player
+        self._plateau[y1][x1] = self._joueur
 
     def placerFleche(self, case):
         x_fleche, y_fleche = case
         self._plateau[y_fleche][x_fleche] = 3
     
     def rejouer(self):
-        otherPlayer = self.getOtherPlayer()
-        nb_mouv_p1 = 0
-        nb_mouv_p2 = 0
+        autreJoueur = self.getAutreJoueur()
+        nb_mouv_j1 = 0
+        nb_mouv_j2 = 0
 
         for y in range(self._taille_plateau):
             for x in range(self._taille_plateau):
-                if self._plateau[y][x] == self._player:
-                    nb_mouv_p1 += len(self.getCasesPossibles((x, y)))
-                elif self._plateau[y][x] == otherPlayer:
-                    nb_mouv_p2 += len(self.getCasesPossibles((x, y)))
+                if self._plateau[y][x] == self._joueur:
+                    nb_mouv_j1 += len(self.getCasesPossibles((x, y)))
+                elif self._plateau[y][x] == autreJoueur:
+                    nb_mouv_j2 += len(self.getCasesPossibles((x, y)))
 
-        if nb_mouv_p1 == 0 or nb_mouv_p2 == 0:
-            if nb_mouv_p1 > 0:
-                self.__gagnant = self._player
-            elif nb_mouv_p2 > 0:
-                self.__gagnant = otherPlayer
+        if nb_mouv_j1 == 0 or nb_mouv_j2 == 0:
+            if nb_mouv_j1 > 0:
+                self.__gagnant = self._joueur
+            elif nb_mouv_j2 > 0:
+                self.__gagnant = autreJoueur
             return False
         
         return True
 
     def getGagnant(self):
         return self.__gagnant
-
-if __name__ == "__main__":
-    # jeu = Algorithmes(None, "./test_import.txt")    # import de fichier
-    jeu = Algorithmes(6)                           # utiliser une config deja existante 
-    
