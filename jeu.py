@@ -10,7 +10,7 @@ class Jeu:
         self.__root.title("Jeu de Walter Zamkauskas")
         self.__root.geometry("800x600")
 
-        self.dico_couleur = {0 : "#000", 1 : "#0015FF", 2 : "#FF2A00", 3 : "#BFBFBF"}
+        self.dico_couleur = {0 : "#000", 1 : "#FFF", 2 : "#000", 3 : "#BFBFBF"}
 
         self.__taille_case = tk.IntVar(value=30)
         self.__algorithmes = None
@@ -119,7 +119,7 @@ class Jeu:
 
                 start_r = (col*taille_case, ligne*taille_case)
                 end_r = (start_r[0]+taille_case, start_r[1]+taille_case)
-                self.__canvas.create_rectangle(start_r[0], start_r[1], end_r[0], end_r[1], fill="#000", outline="#787878")
+                self.__canvas.create_rectangle(start_r[0], start_r[1], end_r[0], end_r[1], fill="#F5E6CC", outline="#787878")
                 
                 if case in [1, 2]: 
                     marge = (taille_case - self.__rayon) / 2
@@ -148,12 +148,17 @@ class Jeu:
             x2, y2 = x + taille_case - marge, y + taille_case - marge
 
             if self.__action.get() == "Move":
-                couleur = "#9CFFFF"
+                self.__canvas.create_oval(x1, y1, x2, y2, fill="#7B4B28", width=1, tags="possible")
             elif self.__action.get() == "Fire":
-                couleur = 'red'
-            else:
-                couleur = 'yellow'
-            self.__canvas.create_oval(x1, y1, x2, y2, fill=couleur, width=1, tags="possible")
+                if self.__algorithmes._joueur == 1:
+                    couleur = 'blue'
+                elif self.__algorithmes._joueur == 2:
+                    couleur = 'purple'
+                else: # Debug
+                    couleur = 'black'
+                self.__canvas.create_oval(x1, y1, x2, y2, fill=couleur, width=1, tags="possible")
+            else: # Debug
+                self.__canvas.create_oval(x1, y1, x2, y2, fill="red", width=1, tags="possible")
 
 
     def dessinerSelection(self, coordonnees):

@@ -38,3 +38,8 @@ Amélioration du graphisme en utilisant des images plutôt que des dessins sur u
 A faire :
         Nettoyage final du code
         Pas obligatoire mais supprimer afficheCLI car aucun interet. 
+
+
+Idées :
+        Ajout de plusieurs boutons ingame pour choisirla couleur du plateau
+        
