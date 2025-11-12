@@ -20,6 +20,7 @@ class Jeu:
         self.page_menu()
         self.__root.mainloop()
 
+
     def page_menu(self):
         self.__titre = tk.Label(self.__menu_frame, text="Menu", font=("Arial", 24, "bold"))
         self.__titre.pack(pady=20)
@@ -65,23 +66,9 @@ class Jeu:
 
         self.__jeu_frame.pack_forget()
         self.__menu_frame.pack()
-    
-    def importer_fichier(self):
-        """Ouvre une boîte de dialogue pour choisir un fichier"""
-        chemin_fichier = filedialog.askopenfilename(
-            title="Importer un plateau",
-            filetypes=[("Fichiers texte", "*.txt")]
-        )
-        if chemin_fichier:
-            self.__algorithmes = Algorithmes(None, chemin_fichier)
-            self.page_jeu()
 
-    def lancer_jeu(self, t):
-        self.__algorithmes = Algorithmes(t)
-        self.page_jeu()
 
     def page_jeu(self):
-        """Crée la page du jeu"""
         taille_case = self.__taille_case.get()
         self.__largeur = taille_case * self.__algorithmes.getTaillePlateau()
         self.__hauteur = taille_case * self.__algorithmes.getTaillePlateau()
@@ -108,35 +95,21 @@ class Jeu:
         self.__menu_frame.pack_forget()
         self.__jeu_frame.pack(padx=30, pady=30)
 
-    def dessinerPossibles(self, coordonnees):
-        self.__canvas.delete("possible")
-        x, y = coordonnees
-        liste = self.__algorithmes.getCasesPossibles(coordonnees)
-        taille_case = self.__taille_case.get()
-        marge = self.__taille_case.get()*0.65
-        for case in liste:
-            x = case[0] * taille_case
-            y = case[1] * taille_case
 
-            x1, y1 = x + marge, y + marge
-            x2, y2 = x + taille_case - marge, y + taille_case - marge
+    def importer_fichier(self):
+        chemin_fichier = filedialog.askopenfilename(
+            title="Importer un plateau",
+            filetypes=[("Fichiers texte", "*.txt")]
+        )
+        if chemin_fichier:
+            self.__algorithmes = Algorithmes(None, chemin_fichier)
+            self.page_jeu()
 
-            if self.__action.get() == "Move":
-                couleur = "#9CFFFF"
-            elif self.__action.get() == "Fire":
-                couleur = 'red'
-            else:
-                couleur = 'yellow'
-            self.__canvas.create_oval(x1, y1, x2, y2, fill=couleur, width=1, tags="possible")
 
-    def dessinerSelection(self, coordonnees):
-        x, y = coordonnees
-        taille_case = self.__taille_case.get()
-        case = self.__algorithmes.getPlateau((x,y))
-        x1 = x * taille_case
-        y1 = y * taille_case
-        marge = (taille_case - self.__rayon) / 2
-        self.__canvas.create_oval(x1 + marge, y1 + marge, x1 + marge + self.__rayon, y1 + marge + self.__rayon, fill=self.dico_couleur[case], outline="#FFFFFF")
+    def lancer_jeu(self, t):
+        self.__algorithmes = Algorithmes(t)
+        self.page_jeu()
+
 
     def MAJGrille(self):
         taille_case = self.__taille_case.get()
@@ -159,7 +132,40 @@ class Jeu:
                     end_x = start_r[0] + taille_case - marge, start_r[1] + taille_case - marge
                     self.__canvas.create_line(start_x[0], start_x[1], end_x[0], end_x[1], fill="#288B00", width=2)
                     self.__canvas.create_line(start_x[0], end_x[1], end_x[0], start_x[1], fill="#288B00", width=2)
-    
+
+
+    def dessinerPossibles(self, coordonnees):
+        self.__canvas.delete("possible")
+        x, y = coordonnees
+        liste = self.__algorithmes.getCasesPossibles(coordonnees)
+        taille_case = self.__taille_case.get()
+        marge = self.__taille_case.get()*0.65
+        for case in liste:
+            x = case[0] * taille_case
+            y = case[1] * taille_case
+
+            x1, y1 = x + marge, y + marge
+            x2, y2 = x + taille_case - marge, y + taille_case - marge
+
+            if self.__action.get() == "Move":
+                couleur = "#9CFFFF"
+            elif self.__action.get() == "Fire":
+                couleur = 'red'
+            else:
+                couleur = 'yellow'
+            self.__canvas.create_oval(x1, y1, x2, y2, fill=couleur, width=1, tags="possible")
+
+
+    def dessinerSelection(self, coordonnees):
+        x, y = coordonnees
+        taille_case = self.__taille_case.get()
+        case = self.__algorithmes.getPlateau((x,y))
+        x1 = x * taille_case
+        y1 = y * taille_case
+        marge = (taille_case - self.__rayon) / 2
+        self.__canvas.create_oval(x1 + marge, y1 + marge, x1 + marge + self.__rayon, y1 + marge + self.__rayon, fill=self.dico_couleur[case], outline="#FFFFFF")
+
+
     def gererClic(self, event=None, bot=None):
             if event and self.__bot.get() and self.__algorithmes.getJoueur() == 2:
                 return
@@ -198,7 +204,8 @@ class Jeu:
                             self.tourBot()
                     else :
                         self.terminerPartie()
-    
+
+
     def tourBot(self):        
         # select 
         liste_pion_jouable = [coordonnees for coordonnees in self.__algorithmes.getPionsJoueur(2) if self.__algorithmes.pionPeutBouger(coordonnees)]
@@ -214,7 +221,6 @@ class Jeu:
         # fire 
         destination_fleche = choice(self.__algorithmes.getCasesPossibles(destination_pion))
         self.gererClic(bot=destination_fleche)
-        
 
 
     def terminerPartie(self):
@@ -229,7 +235,8 @@ class Jeu:
             self.MAJGrille()
         else : 
             self.__root.quit()
-    
+
+
     def exportPartie(self):
         chemin_fichier = filedialog.asksaveasfilename(
         defaultextension=".txt",

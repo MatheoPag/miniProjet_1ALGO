@@ -5,13 +5,27 @@
     3 : "fleche"
 }
 
+Cahier des charges :
+    OK -> Choix du plateau via un menu ou un explorateur de fichiers, les configurations initiales étant nécessairement mémorisées dans des fichiers textes : six.txt, huit.txt, dix.txt. On proposera a minima deux autres configurations initiales avec des plateaux de tailles différentes que les trois précédentes.
+    OK -> Affichage du plateau (quadrillage et pièces), du joueur dont c'est le tour et de l'action qu'il a à effectuer : sélection, déplacement ou tir. La dimension des cases devra être paramétrable.
+    OK -> À chaque tour de jeu, sélection à la souris par le joueur dont c'est le tour de la pièce qu'il souhaite déplacer (conformément aux règles du jeu, i.e. il ne pourra pas sélectionner une pièce de l'adversaire ou l'une de ses pièces ne pouvant se déplacer). On visualisera cette sélection en entourant par exemple la pièce en question par un cercle (voir captures d'écran de la première partie du sujet).
+    OK -> À chaque tour de jeu, sélection à la souris par le joueur dont c'est le tour de la position finale de la pièce qu'il a précédemment sélectionnée (conformément aux règles du jeu).
+    OK -> À chaque tour de jeu, sélection à la souris par le joueur dont c'est le tour de la case où il souhaite tirer une flèche (conformément aux règles du jeu).
+    OK -> Déplacements des pions et tirs des flèches.
+    OK -> Gestion des tours de jeu et de l'alternance des joueurs.
+    OK -> Condition de victoire.
+    OK -> Gestion de la fin de partie (affichage du résultat, proposition d'une nouvelle partie, etc.).
+    OK -> Une premiere version avec uniquement la version classique du jeu.
+    A faire apres bonus -> Une seconde version avec les deux versions du jeu, la classique et la variante, le choix de l'une ou l'autre se faisant par un paramètre booléen.
+
 Bonus : 
  OK -> Prévisualisation des coups jouables.
  OK -> Sauvegarde d'une partie dans un fichier texte, et reprise de celle-ci ultérieurement.
+ OK -> Mode de jeu individuel contre l'ordinateur, celui-ci jouant de façon aléatoire (ou intelligemment).
 Animations visuelles et/ou sonores lors du déplacement des pions et des tirs.
-Mode de jeu individuel contre l'ordinateur, celui-ci jouant de façon aléatoire (ou intelligemment).
 Amélioration du graphisme en utilisant des images plutôt que des dessins sur un canvas.
 
-salut mon chinois
 
-re 
+A faire : Faire le traitement du bot dans algo et pas jeu. 
+        Nettoyage final du code
+        Pas obligatoire mais supprimer afficheCLI car aucun interet. 

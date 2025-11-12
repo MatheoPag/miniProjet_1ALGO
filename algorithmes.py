@@ -7,29 +7,12 @@ class Algorithmes:
         self._joueur = 1
         self._plateau = self.initPlateau()
         self.__gagnant = 0
-    
+
+
     def afficher_CLI(self):
         for ligne in self._plateau:
             print(ligne)
-    
-    def getTaillePlateau(self):
-        return self._taille_plateau
 
-    def getJoueur(self):
-        return self._joueur
-
-    def getAutreJoueur(self):
-        if self._joueur == 1:
-            return 2
-        elif self._joueur == 2:
-            return 1
-        
-    def setJoueur(self, valeur=None):
-        if valeur:
-            self._joueur = valeur
-        else :
-            nouveauJoueur = self.getAutreJoueur()
-            self._joueur = nouveauJoueur
 
     def initPlateau(self):
         tailles_autorisees = [6, 8, 10, 12, 14]
@@ -71,9 +54,11 @@ class Algorithmes:
             self._joueur = 2
 
         return plateau
+    
 
     def setPlateau(self, plateau):
         self._plateau = plateau
+
 
     def getPlateau(self, coordonnees=None):
         if coordonnees :
@@ -82,11 +67,35 @@ class Algorithmes:
         else : 
             return deepcopy(self._plateau)
 
+
+    def getTaillePlateau(self):
+        return self._taille_plateau
+
+
+    def setJoueur(self, valeur=None):
+        if valeur:
+            self._joueur = valeur
+        else :
+            nouveauJoueur = self.getAutreJoueur()
+            self._joueur = nouveauJoueur
+
+
+    def getJoueur(self):
+        return self._joueur
+
+    
+    def getAutreJoueur(self):
+        if self._joueur == 1:
+            return 2
+        elif self._joueur == 2:
+            return 1
+        
+
     def pionPeutBouger(self, coordonnees):
         x0, y0 = coordonnees
         liste_cases_voisin = [(-1,-1), (-1, 0), (-1, 1),
-                              (0, -1),          (0, 1),
-                              (1, -1), (1, 0), (1, 1)]
+                            (0, -1),          (0, 1),
+                            (1, -1), (1, 0), (1, 1)]
         
         for x1, y1 in liste_cases_voisin:
             x2, y2 = x0 + x1, y0 + y1
@@ -94,17 +103,19 @@ class Algorithmes:
                 if self._plateau[y2][x2] == 0:
                     return True
         return False
-                
+
+
     def pionJouable(self, coordonnees):
         x, y = coordonnees
         return self._plateau[y][x] == self._joueur and self.pionPeutBouger(coordonnees)
+
 
     def getCasesPossibles(self, coordonnees):
         x0, y0 = coordonnees
 
         directions = [(-1,-1), (-1,0), (-1,1),
-                      (0,-1),          (0,1),
-                      (1,-1), (1,0), (1,1)]
+                    (0,-1),          (0,1),
+                    (1,-1), (1,0), (1,1)]
         
         cases_possibles = []
 
@@ -119,6 +130,7 @@ class Algorithmes:
 
         return cases_possibles
     
+
     def getPionsJoueur(self, joueur):
         liste_pion = []
         for y in range(self._taille_plateau):
@@ -127,9 +139,10 @@ class Algorithmes:
                     liste_pion.append((x, y))
         return liste_pion
     
-    # sert pour le mouvement d'un pion et d'une fleche
+
     def casePossible(self, actuel, futur):
         return futur in self.getCasesPossibles(actuel)
+
 
     def deplacerPion(self, actuel, futur):
         x0, y0 = actuel
@@ -137,10 +150,12 @@ class Algorithmes:
         self._plateau[y0][x0] = 0
         self._plateau[y1][x1] = self._joueur
 
+
     def placerFleche(self, case):
         x_fleche, y_fleche = case
         self._plateau[y_fleche][x_fleche] = 3
     
+
     def rejouer(self):
         autreJoueur = self.getAutreJoueur()
         nb_mouv_j1 = 0
@@ -161,6 +176,7 @@ class Algorithmes:
             return False
         
         return True
+
 
     def getGagnant(self):
         return self.__gagnant
