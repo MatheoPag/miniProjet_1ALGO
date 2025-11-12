@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import filedialog
 from tkinter import messagebox
 from random import choice
+from PIL import ImageTk, Image
 
 class Jeu:
     def __init__(self):
@@ -126,6 +127,11 @@ class Jeu:
                     start_c = (col*taille_case+marge , ligne*taille_case+marge)
                     end_c = (start_c[0]+self.__rayon, start_c[1]+self.__rayon)
                     self.__canvas.create_oval(start_c[0], start_c[1], end_c[0], end_c[1], fill=self.dico_couleur[case])
+
+                    # img = ImageTk.PhotoImage(Image.open("images/body-darkpit.png"))
+                    # img_pion = tk.Label(self.__canvas, image = img, bg = "#F5E6CC")
+                    # img_pion.pack()
+
                 if case == 3:
                     marge = 6
                     start_x = start_r[0] + marge, start_r[1] + marge
@@ -148,19 +154,13 @@ class Jeu:
             x2, y2 = x + taille_case - marge, y + taille_case - marge
 
             if self.__action.get() == "Move":
-                self.__canvas.create_oval(x1, y1, x2, y2, fill="#7B4B28", outline='', tags="possible")
-            
+                self.__canvas.create_oval(x1, y1, x2, y2, fill="#818181", outline='', tags="possible")
             elif self.__action.get() == "Fire":
                 if self.__algorithmes._joueur == 1:
-                    couleur = 'blue'
+                    couleur = '#4191c3'
                 elif self.__algorithmes._joueur == 2:
-                    couleur = 'purple'
-                else: # Debug
-                    couleur = 'black'
+                    couleur = '#683f8f'
                 self.__canvas.create_oval(x1, y1, x2, y2, fill=couleur, outline='', tags="possible")
-
-            else: # Debug
-                self.__canvas.create_oval(x1, y1, x2, y2, fill="red", width=1, tags="possible")
 
 
     def dessinerSelection(self, coordonnees):

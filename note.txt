@@ -41,5 +41,4 @@ A faire :
 
 
 Idées :
-        Ajout de plusieurs boutons ingame pour choisirla couleur du plateau
-        
+        Pouvoir changer de choix du pion après selection d'un pion
