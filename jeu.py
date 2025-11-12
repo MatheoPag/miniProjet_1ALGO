@@ -27,6 +27,15 @@ class Jeu:
         self.__taille_case_entree = tk.Entry(self.__menu_frame, textvariable=self.__taille_case)
         self.__taille_case_entree.pack(pady=5)
 
+        self.__bot_frame = tk.Frame(self.__menu_frame)
+        self.__bot_frame.pack()
+        self.__bot = tk.BooleanVar(value=False)
+        self.__bot_label = tk.Label(self.__bot_frame, text="Enable bot opponent ?")
+        self.__bot_check = tk.Checkbutton(self.__bot_frame, variable=self.__bot)
+        self.__bot_label.pack(side="left")
+        self.__bot_check.pack(side="right")
+
+
         self.__taille_plateau_label = tk.Label(self.__menu_frame, text="Taille du plateau :")
         self.__taille_plateau_label.pack(pady=10)
 
@@ -75,7 +84,6 @@ class Jeu:
         taille_case = self.__taille_case.get()
         self.__w = taille_case * self.__algorithmes.getTaillePlateau()
         self.__h = taille_case * self.__algorithmes.getTaillePlateau()
-        self.__status = "select"
         self.__rayon = taille_case * 0.75
         self.__canvas = tk.Canvas(self.__jeu_frame)
         self.__canvas.config(width = self.__w, height = self.__h ,highlightthickness=1, bd=0, bg="#000")
@@ -151,9 +159,19 @@ class Jeu:
                     self.__canvas.create_line(start_x[0], start_x[1], end_x[0], end_x[1], fill="#288B00", width=2)
                     self.__canvas.create_line(start_x[0], end_x[1], end_x[0], start_x[1], fill="#288B00", width=2)
     
-    def click(self, event):
-            x = event.x // self.__taille_case.get()
-            y = event.y // self.__taille_case.get()
+    def click(self, event=None, bot=None):
+            bot_turn = self.__bot.get() and self.__algorithmes.getPlayer() == 2
+
+            if event and bot_turn:
+                return
+            
+            if event:
+                x = event.x // self.__taille_case.get()
+                y = event.y // self.__taille_case.get()
+            if bot:
+                x, y = bot
+                print(f"x, y = {x}, {y}")
+
             if self.__action.get() == "Select":
                 if self.__algorithmes.possiblePion((x,y)):
                     self.drawSelect((x, y))
@@ -168,26 +186,36 @@ class Jeu:
                     self.__action.set("Fire")
                     self.drawPossible((x,y))
                     self.__selected = (x, y)
+                    print(self.__selected)
 
             elif self.__action.get() == "Fire":
                 if self.__algorithmes.possibleCase(self.__selected, (x, y)):
                     self.__algorithmes.placerFleche((x,y))
                     self.updateGrid()
-                if self.__algorithmes.rejouer():
-                    self.__action.set("Select")
-                    self.__algorithmes.setPlayer()
-                    self.__playerText.set(f"Joueur : {self.__algorithmes.getPlayer()}")
-                else :
-                    self.finish()
+                    if self.__algorithmes.rejouer():
+                        self.__algorithmes.setPlayer()
+                        self.__action.set("Select")
+                        self.__playerText.set(f"Joueur : {self.__algorithmes.getPlayer()}")
+
+                        print(f"bot ? : {bot_turn} ")
+                        if bot_turn :
+                            self.botTurn()
+                    else :
+                        self.finish()
+    
+    def botTurn(self):
+        print("test")
+        self.click(bot=(5,5))
 
     def finish(self):
-        winner = self.__algorithmes.getOtherPlayer()
-        messagebox.showinfo(parent=self.__root, message=f"Winner {winner}")
+        messagebox.showinfo(parent=self.__root, message=f"Winner {self.__algorithmes.getGagnant()}")
         replay = messagebox.askyesno(parent=self.__root, message=f"Do you want to replay ?")
         if replay:
             self.__algorithmes.setPlateau(self.__algorithmes.initPlateau())
             self.__algorithmes.setPlayer(1)
+            self.__action.set("Select")
             self.__playerText.set(f"Joueur : {self.__algorithmes.getPlayer()}")
+
 
             self.updateGrid()
         else : 

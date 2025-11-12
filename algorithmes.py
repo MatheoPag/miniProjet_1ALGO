@@ -6,6 +6,7 @@ class Algorithmes:
         self.__custom = custom
         self._player = 1
         self._plateau = self.initPlateau()
+        self.__gagnant = 0
     
     def afficher_CLI(self):
         for ligne in self._plateau:
@@ -133,12 +134,28 @@ class Algorithmes:
         self._plateau[y_fleche][x_fleche] = 3
     
     def rejouer(self):
+        otherPlayer = self.getOtherPlayer()
+        nb_mouv_p1 = 0
+        nb_mouv_p2 = 0
+
         for y in range(self._taille_plateau):
             for x in range(self._taille_plateau):
                 if self._plateau[y][x] == self._player:
-                    if self.pionPeutBouger((x, y)):
-                       return True 
-        return False        
+                    nb_mouv_p1 += len(self.getCasesPossibles((x, y)))
+                elif self._plateau[y][x] == otherPlayer:
+                    nb_mouv_p2 += len(self.getCasesPossibles((x, y)))
+
+        if nb_mouv_p1 == 0 or nb_mouv_p2 == 0:
+            if nb_mouv_p1 > 0:
+                self.__gagnant = self._player
+            elif nb_mouv_p2 > 0:
+                self.__gagnant = otherPlayer
+            return False
+        
+        return True
+
+    def getGagnant(self):
+        return self.__gagnant
 
 if __name__ == "__main__":
     # jeu = Algorithmes(None, "./test_import.txt")    # import de fichier
