@@ -5,7 +5,7 @@
     3 : "fleche"
 }
 
-Cahier des charges :
+Cahier des charges v1 :
     OK -> Choix du plateau via un menu ou un explorateur de fichiers, les configurations initiales étant nécessairement mémorisées dans des fichiers textes : six.txt, huit.txt, dix.txt. On proposera a minima deux autres configurations initiales avec des plateaux de tailles différentes que les trois précédentes.
     OK -> Affichage du plateau (quadrillage et pièces), du joueur dont c'est le tour et de l'action qu'il a à effectuer : sélection, déplacement ou tir. La dimension des cases devra être paramétrable.
     OK -> À chaque tour de jeu, sélection à la souris par le joueur dont c'est le tour de la pièce qu'il souhaite déplacer (conformément aux règles du jeu, i.e. il ne pourra pas sélectionner une pièce de l'adversaire ou l'une de ses pièces ne pouvant se déplacer). On visualisera cette sélection en entourant par exemple la pièce en question par un cercle (voir captures d'écran de la première partie du sujet).
@@ -16,7 +16,16 @@ Cahier des charges :
     OK -> Condition de victoire.
     OK -> Gestion de la fin de partie (affichage du résultat, proposition d'une nouvelle partie, etc.).
     OK -> Une premiere version avec uniquement la version classique du jeu.
-    A faire apres bonus -> Une seconde version avec les deux versions du jeu, la classique et la variante, le choix de l'une ou l'autre se faisant par un paramètre booléen.
+
+Cahier des charges v2 :
+    Dupliquer la v1 -> IMPORTANT : les modification de la v2 ne doivent pas ecraser l'ancienne, on devra choisir dans le menu quel version du jeu on veut. (en gros la v2 c'est v1 + une option)
+    Ajouter un bouton dans le menu pour choisir la version du jeu
+    Version 1 : 
+        Inchanger
+    Version 2 : 
+        On peut manger  manger un pion (ami ou adverse) -> IMPORTANT : On ne peut toujours pas sauter au dessus, juste se palcer sur un pion (ce qui le mange), mais pas aller plus loin.
+        Le mouvement des fleches est inchanger.
+
 
 Bonus : 
  OK -> Prévisualisation des coups jouables.
