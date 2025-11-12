@@ -1,5 +1,5 @@
 from copy import deepcopy
-
+from random import choice
 class Algorithmes:
     def __init__(self, taille_plateau, fichier_personnalise=None):
         self._taille_plateau = taille_plateau
@@ -129,7 +129,7 @@ class Algorithmes:
                 y += dy
 
         return cases_possibles
-    
+
 
     def getPionsJoueur(self, joueur):
         liste_pion = []
@@ -154,7 +154,7 @@ class Algorithmes:
     def placerFleche(self, case):
         x_fleche, y_fleche = case
         self._plateau[y_fleche][x_fleche] = 3
-    
+
 
     def rejouer(self):
         autreJoueur = self.getAutreJoueur()
@@ -177,6 +177,18 @@ class Algorithmes:
         
         return True
 
+
+    def getPionBot(self, i_bot=2):
+        liste_pion_jouable = [coordonnees for coordonnees in self.getPionsJoueur(i_bot) if self.pionPeutBouger(coordonnees)]
+        if len(liste_pion_jouable) > 0:
+            return choice(liste_pion_jouable)
+
+
+    def getDeplacementBot(self, actuel):
+        return choice(self.getCasesPossibles(actuel))
+
+    def getPlacementFleche(self, actuel):
+        return choice(self.getCasesPossibles(actuel))
 
     def getGagnant(self):
         return self.__gagnant

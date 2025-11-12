@@ -208,18 +208,15 @@ class Jeu:
 
     def tourBot(self):        
         # select 
-        liste_pion_jouable = [coordonnees for coordonnees in self.__algorithmes.getPionsJoueur(2) if self.__algorithmes.pionPeutBouger(coordonnees)]
-        
-        if len(liste_pion_jouable) > 0:
-            pion = choice(liste_pion_jouable)
-            self.gererClic(bot=pion)
+        pion_bot = self.__algorithmes.getPionBot()
+        self.gererClic(bot=pion_bot)
         
         # move 
-        destination_pion = choice(self.__algorithmes.getCasesPossibles(pion))
+        destination_pion = self.__algorithmes.getDeplacementBot(pion_bot)
         self.gererClic(bot=destination_pion)
 
         # fire 
-        destination_fleche = choice(self.__algorithmes.getCasesPossibles(destination_pion))
+        destination_fleche = self.__algorithmes.getPlacementFleche(destination_pion)
         self.gererClic(bot=destination_fleche)
 
 
