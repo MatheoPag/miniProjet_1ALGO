@@ -126,11 +126,10 @@ class Jeu:
                     marge = (taille_case - self.__rayon) / 2
                     start_c = (col*taille_case+marge , ligne*taille_case+marge)
                     end_c = (start_c[0]+self.__rayon, start_c[1]+self.__rayon)
-                    self.__canvas.create_oval(start_c[0], start_c[1], end_c[0], end_c[1], fill=self.dico_couleur[case])
+                    self.__canvas.create_oval(start_c[0], start_c[1], end_c[0], end_c[1], fill=self.dico_couleur[case], outline="")
 
-                    # img = ImageTk.PhotoImage(Image.open("images/body-darkpit.png"))
-                    # img_pion = tk.Label(self.__canvas, image = img, bg = "#F5E6CC")
-                    # img_pion.pack()
+                    img = ImageTk.PhotoImage(Image.open("images/body-darkpit.png"))
+                    self.__canvas.create_image(start_c[0], start_c[1], end_c[0], end_c[1], image=img)
 
                 if case == 3:
                     marge = 6
