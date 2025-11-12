@@ -39,6 +39,3 @@ A faire :
         Nettoyage final du code
         Pas obligatoire mais supprimer afficheCLI car aucun interet. 
 
-
-Idées :
-        Pouvoir changer de choix du pion après selection d'un pion

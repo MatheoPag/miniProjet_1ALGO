@@ -138,7 +138,7 @@ class Algorithmes:
                 if self._plateau[y][x] == joueur:
                     liste_pion.append((x, y))
         return liste_pion
-    
+
 
     def casePossible(self, actuel, futur):
         return futur in self.getCasesPossibles(actuel)
