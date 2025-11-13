@@ -4,6 +4,7 @@ from tkinter import filedialog
 from tkinter import messagebox
 from random import choice
 from PIL import ImageTk, Image
+import time
 
 class Jeu:
     def __init__(self):
@@ -13,7 +14,7 @@ class Jeu:
 
         self.dico_couleur = {0 : "#000", 1 : "#FFF", 2 : "#000", 3 : "#BFBFBF"}
 
-        self.__taille_case = tk.IntVar(value=30)
+        self.__taille_case = tk.IntVar(value=75)
         self.__algorithmes = None
 
         self.__menu_frame = tk.Frame(self.__root)
@@ -114,29 +115,37 @@ class Jeu:
 
     def MAJGrille(self):
         taille_case = self.__taille_case.get()
+        self.images_cache = []
         for ligne in range(self.__algorithmes.getTaillePlateau()):
             for col in range(self.__algorithmes.getTaillePlateau()):
                 case = self.__algorithmes.getPlateau((col, ligne))
 
                 start_r = (col*taille_case, ligne*taille_case)
                 end_r = (start_r[0]+taille_case, start_r[1]+taille_case)
-                self.__canvas.create_rectangle(start_r[0], start_r[1], end_r[0], end_r[1], fill="#F5E6CC", outline="#787878")
-                
-                if case in [1, 2]: 
-                    marge = (taille_case - self.__rayon) / 2
-                    start_c = (col*taille_case+marge , ligne*taille_case+marge)
-                    end_c = (start_c[0]+self.__rayon, start_c[1]+self.__rayon)
-                    self.__canvas.create_oval(start_c[0], start_c[1], end_c[0], end_c[1], fill=self.dico_couleur[case], outline="")
+                self.__canvas.create_rectangle(start_r[0], start_r[1], end_r[0], end_r[1], fill="#84b6f4", outline="#787878")
+                centre_x = start_r[0] + taille_case / 2
+                centre_y = start_r[1] + taille_case / 2
 
-                    img = ImageTk.PhotoImage(Image.open("images/body-darkpit.png"))
-                    self.__canvas.create_image(start_c[0], start_c[1], end_c[0], end_c[1], image=img)
+                if case in [1, 2]: 
+                    dico_chemin = {1: "images/head-pit.png", 2:"images/head-darkpit.png"}
+                    image = Image.open(dico_chemin[case]).resize((taille_case - 4, taille_case - 4)) 
+                    img_tk = ImageTk.PhotoImage(image)
+                    self.images_cache.append(img_tk)
+                    self.__canvas.create_image(
+                        centre_x, centre_y,
+                        image=img_tk,
+                        anchor="center"
+                    )
 
                 if case == 3:
-                    marge = 6
-                    start_x = start_r[0] + marge, start_r[1] + marge
-                    end_x = start_r[0] + taille_case - marge, start_r[1] + taille_case - marge
-                    self.__canvas.create_line(start_x[0], start_x[1], end_x[0], end_x[1], fill="#288B00", width=2)
-                    self.__canvas.create_line(start_x[0], end_x[1], end_x[0], start_x[1], fill="#288B00", width=2)
+                    image = Image.open("images/nuage.png").resize((taille_case - 4, taille_case - 4)) 
+                    img_tk = ImageTk.PhotoImage(image)
+                    self.images_cache.append(img_tk)
+                    self.__canvas.create_image(
+                        centre_x, centre_y,
+                        image=img_tk,
+                        anchor="center"
+                    )
 
 
     def dessinerPossibles(self, coordonnees):
@@ -169,7 +178,7 @@ class Jeu:
         x1 = x * taille_case
         y1 = y * taille_case
         marge = (taille_case - self.__rayon) / 2
-        self.__canvas.create_oval(x1 + marge, y1 + marge, x1 + marge + self.__rayon, y1 + marge + self.__rayon, fill=self.dico_couleur[case], outline="#FFFFFF")
+        self.__canvas.create_rectangle(x1, y1, x1 + taille_case, y1 + taille_case, fill="", outline="red", width=3 )
 
 
     def gererClic(self, event=None, bot=None):
@@ -190,6 +199,13 @@ class Jeu:
                     self.dessinerPossibles((x,y))
 
             elif self.__action.get() == "Move":
+                if self.__algorithmes.pionJouable((x,y)):
+                    self.MAJGrille()
+                    self.dessinerSelection((x, y))
+                    self.__selection = (x, y)
+                    self.dessinerPossibles((x,y))
+                    return 
+                
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.deplacerPion(self.__selection, (x, y))
                     self.MAJGrille()
@@ -216,7 +232,7 @@ class Jeu:
         # select 
         pion_bot = self.__algorithmes.getPionBot()
         self.gererClic(bot=pion_bot)
-        
+
         # move 
         destination_pion = self.__algorithmes.getPlacementBot(pion_bot)
         self.gererClic(bot=destination_pion)
