@@ -123,11 +123,11 @@ class Jeu:
                 start_r = (col*taille_case, ligne*taille_case)
                 end_r = (start_r[0]+taille_case, start_r[1]+taille_case)
                 self.__canvas.create_rectangle(start_r[0], start_r[1], end_r[0], end_r[1], fill="#84b6f4", outline="#787878")
-                
+                centre_x = start_r[0] + taille_case / 2
+                centre_y = start_r[1] + taille_case / 2
+
                 if case in [1, 2]: 
-                    centre_x = start_r[0] + taille_case / 2
-                    centre_y = start_r[1] + taille_case / 2
-                    dico_chemin = {1: "images/logo-bow.svg", 2:"images/head-darkpit.png"}
+                    dico_chemin = {1: "images/head-pit.png", 2:"images/head-darkpit.png"}
                     image = Image.open(dico_chemin[case]).resize((taille_case - 4, taille_case - 4)) 
                     img_tk = ImageTk.PhotoImage(image)
                     self.images_cache.append(img_tk)
@@ -136,20 +136,16 @@ class Jeu:
                         image=img_tk,
                         anchor="center"
                     )
-                    # marge = (taille_case - self.__rayon) / 2
-                    # start_c = (col*taille_case+marge , ligne*taille_case+marge)
-                    # end_c = (start_c[0]+self.__rayon, start_c[1]+self.__rayon)
-                    # self.__canvas.create_oval(start_c[0], start_c[1], end_c[0], end_c[1], fill=self.dico_couleur[case], outline="")
-
-                    # self.img = ImageTk.PhotoImage(Image.open("images/body-darkpit.png").resize((taille_case, taille_case)))
-                    # self.__canvas.create_image(start_c[0]+taille_case/2, start_c[1]+taille_case/2, image=self.img)
 
                 if case == 3:
-                    marge = 6
-                    start_x = start_r[0] + marge, start_r[1] + marge
-                    end_x = start_r[0] + taille_case - marge, start_r[1] + taille_case - marge
-                    self.__canvas.create_line(start_x[0], start_x[1], end_x[0], end_x[1], fill="#288B00", width=2)
-                    self.__canvas.create_line(start_x[0], end_x[1], end_x[0], start_x[1], fill="#288B00", width=2)
+                    image = Image.open("images/nuage.png").resize((taille_case - 4, taille_case - 4)) 
+                    img_tk = ImageTk.PhotoImage(image)
+                    self.images_cache.append(img_tk)
+                    self.__canvas.create_image(
+                        centre_x, centre_y,
+                        image=img_tk,
+                        anchor="center"
+                    )
 
 
     def dessinerPossibles(self, coordonnees):

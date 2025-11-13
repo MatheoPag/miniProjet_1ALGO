@@ -32,10 +32,8 @@ Bonus :
  OK -> Sauvegarde d'une partie dans un fichier texte, et reprise de celle-ci ultérieurement.
  OK -> Mode de jeu individuel contre l'ordinateur, celui-ci jouant de façon aléatoire (ou intelligemment).
 Animations visuelles et/ou sonores lors du déplacement des pions et des tirs.
-Amélioration du graphisme en utilisant des images plutôt que des dessins sur un canvas.
+ OK -> Amélioration du graphisme en utilisant des images plutôt que des dessins sur un canvas.
 
 
 A faire :
         Nettoyage final du code
-        Pas obligatoire mais supprimer afficheCLI car aucun interet. 
-

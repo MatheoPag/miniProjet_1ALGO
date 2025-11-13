@@ -9,11 +9,6 @@ class Algorithmes:
         self.__gagnant = 0
 
 
-    def afficher_CLI(self):
-        for ligne in self._plateau:
-            print(ligne)
-
-
     def initPlateau(self):
         tailles_autorisees = [6, 8, 10, 12, 14]
         plateau = []
