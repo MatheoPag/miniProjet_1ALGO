@@ -243,11 +243,7 @@ class Jeu:
 
 
     def terminerPartie(self):
-        if self.__algorithmes.getGagnant() == 1:
-            gagnant = "Pit"
-        else:
-            gagnant = "Pit Maléfique"
-        messagebox.showinfo(parent=self.__root, message=f"Gagnant : {gagnant}")
+        messagebox.showinfo(parent=self.__root, message=f"Gagnant : {self.quiJoue()}")
         rejouer = messagebox.askyesno(parent=self.__root, message=f"Voulez vous rejouer ?")
         if rejouer:
             self.__algorithmes.setPlateau(self.__algorithmes.initPlateau())
@@ -259,6 +255,12 @@ class Jeu:
         else : 
             self.__root.quit()
 
+    def quiJoue(self):
+        if self.__algorithmes.getGagnant() == 1:
+            gagnant = "Pit"
+        else:
+            gagnant = "Pit Maléfique"
+        return gagnant
 
     def exportPartie(self):
         chemin_fichier = filedialog.asksaveasfilename(
