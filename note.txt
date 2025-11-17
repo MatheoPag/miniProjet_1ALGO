@@ -37,3 +37,4 @@ Animations visuelles et/ou sonores lors du déplacement des pions et des tirs.
 
 A faire :
         Nettoyage final du code
+        Ajouter sons/bruitage : https://sounds.spriters-resource.com/nintendo_switch/supersmashbrosultimate/asset/409669/
