@@ -243,7 +243,7 @@ class Jeu:
 
 
     def terminerPartie(self):
-        messagebox.showinfo(parent=self.__root, message=f"Gagnant : {self.__algorithmes.getGagnant()}")
+        messagebox.showinfo(parent=self.__root, message=f"Gagnant : {self.quiGagne()}")
         rejouer = messagebox.askyesno(parent=self.__root, message=f"Voulez vous rejouer ?")
         if rejouer:
             self.__algorithmes.setPlateau(self.__algorithmes.initPlateau())
