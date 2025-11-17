@@ -122,7 +122,7 @@ class Jeu:
 
                 start_r = (col*taille_case, ligne*taille_case)
                 end_r = (start_r[0]+taille_case, start_r[1]+taille_case)
-                self.__canvas.create_rectangle(start_r[0]+1, start_r[1]+1, end_r[0], end_r[1], fill="#F3E9D2", outline="#787878")
+                self.__canvas.create_rectangle(start_r[0]+1, start_r[1]+1, end_r[0], end_r[1], fill="#F3E9D2", outline="#B7B7B7")
                 centre_x = start_r[0] + taille_case / 2
                 centre_y = start_r[1] + taille_case / 2
 
