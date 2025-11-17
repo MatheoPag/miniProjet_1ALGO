@@ -95,7 +95,7 @@ class Jeu:
         
         self.__root.geometry(f"{self.__largeur+60}x{self.__hauteur+160}")
         self.__menu_frame.pack_forget()
-        self.__jeu_frame.pack(padx=30, pady=30)
+        self.__jeu_frame.pack(padx=25, pady=25)
 
 
     def importer_fichier(self):
@@ -180,7 +180,7 @@ class Jeu:
         x2 = x1 + taille_case - 0.07*taille_case
         y2 = y1 + taille_case - 0.07*taille_case
         marge = (taille_case - self.__rayon) / 2
-        self.__canvas.create_oval(x1, y1, x2, y2, fill="", outline="white", width=1 )
+        self.__canvas.create_oval(x1, y1, x2, y2, fill="", outline="#E3C85B", width=2 )
 
 
     def gererClic(self, event=None, bot=None):
