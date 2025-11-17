@@ -175,10 +175,12 @@ class Jeu:
         x, y = coordonnees
         taille_case = self.__taille_case.get()
         case = self.__algorithmes.getPlateau((x,y))
-        x1 = x * taille_case
-        y1 = y * taille_case
+        x1 = x * taille_case + 0.035*taille_case
+        y1 = y * taille_case + 0.035*taille_case
+        x2 = x1 + taille_case - 0.07*taille_case
+        y2 = y1 + taille_case - 0.07*taille_case
         marge = (taille_case - self.__rayon) / 2
-        self.__canvas.create_rectangle(x1, y1, x1 + taille_case, y1 + taille_case, fill="", outline="red", width=3 )
+        self.__canvas.create_oval(x1, y1, x2, y2, fill="", outline="white", width=1 )
 
 
     def gererClic(self, event=None, bot=None):
