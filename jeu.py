@@ -162,7 +162,7 @@ class Jeu:
             x2, y2 = x + taille_case - marge, y + taille_case - marge
 
             if self.__action.get() == "Move":
-                self.__canvas.create_oval(x1, y1, x2, y2, fill="#6B6B6B", outline='', tags="possible")
+                self.__canvas.create_oval(x1, y1, x2, y2, fill="#5CC9A7", outline='', tags="possible")
             elif self.__action.get() == "Fire":
                 if self.__algorithmes._joueur == 1:
                     couleur = '#4191c3'
