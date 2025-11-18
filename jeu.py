@@ -174,12 +174,14 @@ class Jeu:
     def dessinerSelection(self, coordonnees):
         x, y = coordonnees
         taille_case = self.__taille_case.get()
-        case = self.__algorithmes.getPlateau((x,y))
-        x1 = x * taille_case + 0.035*taille_case
-        y1 = y * taille_case + 0.035*taille_case
-        x2 = x1 + taille_case - 0.07*taille_case
-        y2 = y1 + taille_case - 0.07*taille_case
-        marge = (taille_case - self.__rayon) / 2
+        rayon_selection = taille_case * 0.9
+        marge = (taille_case - rayon_selection) // 2
+
+        x1 = (x * taille_case + marge)+1
+        y1 = (y * taille_case + marge)+1
+        x2 = x1 + rayon_selection
+        y2 = y1 + rayon_selection
+        
         self.__canvas.create_oval(x1, y1, x2, y2, fill="", outline="#E3C85B", width=2 )
 
 
