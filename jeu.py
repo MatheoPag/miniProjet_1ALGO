@@ -75,27 +75,29 @@ class Jeu:
 
 
     def page_jeu(self):
+        self.__root.config(background="#F8F5E9")
+
         taille_case = self.__taille_case.get()
         self.__largeur = taille_case * self.__algorithmes.getTaillePlateau()
         self.__hauteur = taille_case * self.__algorithmes.getTaillePlateau()
         self.__rayon = taille_case * 0.75
         self.__canvas = tk.Canvas(self.__jeu_frame)
-        self.__canvas.config(width = self.__largeur, height = self.__hauteur, highlightthickness=1, bd=0, bg="#E7F1E8")
+        self.__canvas.config(width = self.__largeur, height = self.__hauteur, highlightthickness=1, bd=0, bg="#F8F5E9")
         self.__canvas.pack()
         self.__canvas.bind("<Button-1>", self.gererClic)
         self.__selection = ()
         
         self.MAJGrille()
         self.__joueurText = tk.StringVar()
-        self.__joueur_label = tk.Label(self.__jeu_frame, textvariable=self.__joueurText)
+        self.__joueur_label = tk.Label(self.__jeu_frame, textvariable=self.__joueurText, bg="#F8F5E9")
         self.MAJJoueurText()
         self.__joueur_label.pack(pady=10)
         self.__action = tk.StringVar(value="Choisir un pion")
-        self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action)
+        self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action, bg="#F8F5E9")
         self.__action_label.pack()
         
-        boutonImport = tk.Button(self.__jeu_frame, text="Sauvegarder", command=self.exportPartie)
-        boutonImport.pack(pady=3)
+        boutonExport = tk.Button(self.__jeu_frame, text="Sauvegarder", command=self.exportPartie, bg="#F8F5E9")
+        boutonExport.pack(pady=3)
         
         self.__root.geometry(f"{self.__largeur+60}x{self.__hauteur+160}")
         self.__menu_frame.pack_forget()
@@ -115,7 +117,6 @@ class Jeu:
     def lancer_jeu(self, t):
         self.__algorithmes = Algorithmes(t)
         self.page_jeu()
-        self.__root.config(background="#F8F5E9")
 
 
     def MAJGrille(self):
