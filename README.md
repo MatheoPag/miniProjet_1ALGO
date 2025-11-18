@@ -58,7 +58,6 @@ Le projet est structuré autour de deux classes principales, conformément aux e
 ## Bonus implémentés
  - Prévisualisation des coups jouables
  - Sauvegarde/chargement d’une partie
- - Animations visuelles
  - Effets sonores
  - Mode joueur vs ordinateur (bot aléatoire)
  - Graphismes améliorés (images au lieu de dessins Tkinter)
