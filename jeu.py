@@ -215,7 +215,11 @@ class Jeu:
                 
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.deplacerPion(self.__selection, (x, y))
-                    pygame.mixer.Sound("sons/capture.wav").play()
+
+                    son_move = pygame.mixer.Sound("sons/bruitage/move.wav")
+                    son_move.set_volume(1)  
+                    son_move.play()
+
                     self.MAJGrille()
                     self.__action.set("Fire")
                     self.dessinerPossibles((x,y))
@@ -224,7 +228,10 @@ class Jeu:
             elif self.__action.get() == "Fire":
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.placerFleche((x,y))
-                    pygame.mixer.Sound("sons/capture.wav").play()
+
+                    son_cloud = pygame.mixer.Sound("sons/bruitage/cloud.wav")
+                    son_cloud.set_volume(0.2)  
+                    son_cloud.play()
                     self.MAJGrille()
                     if self.__algorithmes.rejouer():
                         self.__algorithmes.setJoueur()
