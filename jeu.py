@@ -5,14 +5,17 @@ from tkinter import filedialog
 from tkinter import messagebox
 from random import choice
 from PIL import ImageTk, Image
-import time
+import os
+
+##############################################################################
+# Note : Installations requises : Olympus et Taratype (voir dossier /fonts)  #
+##############################################################################
 
 class Jeu:
     def __init__(self):
         self.__root = tk.Tk()
         self.__root.title("Jeu de Walter Zamkauskas")
         self.__root.geometry("800x600")
-
         pygame.mixer.init()
 
         self.dico_couleur = {0 : "#000", 1 : "#FFF", 2 : "#000", 3 : "#BFBFBF"}
@@ -23,9 +26,14 @@ class Jeu:
         self.__menu_frame = tk.Frame(self.__root)
         self.__jeu_frame = tk.Frame(self.__root)
         self.__jeu_frame.config(background="#F8F5E9")
+        
         self.page_menu()
         self.__root.mainloop()
 
+    def importPolice(self, police_fichier, police_nom):
+        base_path = os.path.dirname(os.path.abspath(__file__))
+        font_path = os.path.join(base_path, "font", police_fichier)
+        self.__root.tk.call("font", "create", police_nom, "-family", police_nom, "-size", 14, "-weight", "normal", "-file", font_path)
 
     def page_menu(self):
         #self.__root.config(background="#F8F5E9")
