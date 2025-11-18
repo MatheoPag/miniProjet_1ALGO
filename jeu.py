@@ -29,7 +29,7 @@ class Jeu:
         self.__algorithmes = None
 
         self.__menu_frame = tk.Frame(self.__root)
-        self.__menu_frame.config(background=self.bCasse, bd=5, highlightbackground=self.dore, highlightthickness=2)
+        self.__menu_frame.config(background=self.bCasse, bd=5, highlightbackground=self.dore, highlightthickness=3)
         self.__jeu_frame = tk.Frame(self.__root)
         self.__jeu_frame.config(background=self.bCasse)
         
@@ -44,23 +44,24 @@ class Jeu:
     def page_menu(self):
         #self.__root.config(background=self.bCasse)
 
-        self.__titre = tk.Label(self.__menu_frame, text="Icarius Game", font=("Olympus", 40, "bold"), bg=self.bCasse)
+        self.__titre = tk.Label(self.__menu_frame, text="Icarius Game", fg="#000", font=("Olympus", 40, "bold"), bg=self.bCasse)
         self.__titre.pack(pady=20, padx=50)
-        self.__taille_case_label = tk.Label(self.__menu_frame, text="Taille de case :", font=("TaraType"), bg=self.bCasse)
+        self.__taille_case_label = tk.Label(self.__menu_frame, text="Taille de case :", fg="#000", font=("TaraType"), bg=self.bCasse)
         self.__taille_case_label.pack()
-        self.__taille_case_entree = tk.Entry(self.__menu_frame, textvariable=self.__taille_case, font=("TaraType"))
+        self.__taille_case_entree = tk.Entry(self.__menu_frame, textvariable=self.__taille_case, fg="#000", font=("TaraType"))
+        self.__taille_case_entree.config(bg=self.beige, highlightbackground=self.bCasse)
         self.__taille_case_entree.pack(pady=5)
 
         self.__bot_frame = tk.Frame(self.__menu_frame, bg=self.bCasse)
         self.__bot_frame.pack()
         self.__bot = tk.BooleanVar(value=True)
-        self.__bot_label = tk.Label(self.__bot_frame, text="Jouer contre l'ordinateur ? ", font=("TaraType"), bg=self.bCasse)
+        self.__bot_label = tk.Label(self.__bot_frame, text="Jouer contre l'ordinateur ? ", fg="#000", font=("TaraType"), bg=self.bCasse)
         self.__bot_check = tk.Checkbutton(self.__bot_frame, variable=self.__bot, bg=self.bCasse, highlightthickness=0, activebackground=self.bCasse, highlightbackground=self.bCasse)
         self.__bot_label.pack(side="left")
         self.__bot_check.pack(side="right")
 
 
-        self.__taille_plateau_label = tk.Label(self.__menu_frame, text="Taille du plateau :", font=("TaraType"), bg=self.bCasse)
+        self.__taille_plateau_label = tk.Label(self.__menu_frame, text="Taille du plateau :", fg="#000", font=("TaraType"), bg=self.bCasse)
         self.__taille_plateau_label.pack(pady=10)
 
         self.__colonnes_frame = tk.Frame(self.__menu_frame, bg=self.bCasse)
@@ -74,17 +75,17 @@ class Jeu:
         largeur_btn = 15
         couleur_btn = self.beige
 
-        bouton6 = tk.Button(col_gauche, width=largeur_btn, text="6x6", font=("TaraType"), command=lambda : self.lancer_jeu(6), bg=couleur_btn)
+        bouton6 = tk.Button(col_gauche, width=largeur_btn, text="6x6", font=("TaraType"), command=lambda : self.lancer_jeu(6), bg=couleur_btn, activebackground=self.bCasse, highlightbackground=self.bCasse)
         bouton6.pack(pady=3)
-        bouton8 = tk.Button(col_droite, width=largeur_btn, text="8x8", font=("TaraType"), command=lambda : self.lancer_jeu(8), bg=couleur_btn)
+        bouton8 = tk.Button(col_droite, width=largeur_btn, text="8x8", font=("TaraType"), command=lambda : self.lancer_jeu(8), bg=couleur_btn, activebackground=self.bCasse, highlightbackground=self.bCasse)
         bouton8.pack(pady=3)
-        bouton10 = tk.Button(col_gauche, width=largeur_btn, text="10x10", font=("TaraType"), command=lambda : self.lancer_jeu(10), bg=couleur_btn)
+        bouton10 = tk.Button(col_gauche, width=largeur_btn, text="10x10", font=("TaraType"), command=lambda : self.lancer_jeu(10), bg=couleur_btn, activebackground=self.bCasse, highlightbackground=self.bCasse)
         bouton10.pack(pady=3)
-        bouton12 = tk.Button(col_droite, width=largeur_btn, text="12x12", font=("TaraType"), command=lambda : self.lancer_jeu(12), bg=couleur_btn)
+        bouton12 = tk.Button(col_droite, width=largeur_btn, text="12x12", font=("TaraType"), command=lambda : self.lancer_jeu(12), bg=couleur_btn, activebackground=self.bCasse, highlightbackground=self.bCasse)
         bouton12.pack(pady=3)
-        bouton14 = tk.Button(col_gauche, width=largeur_btn, text="14x14", font=("TaraType"), command=lambda : self.lancer_jeu(14), bg=couleur_btn)
+        bouton14 = tk.Button(col_gauche, width=largeur_btn, text="14x14", font=("TaraType"), command=lambda : self.lancer_jeu(14), bg=couleur_btn, activebackground=self.bCasse, highlightbackground=self.bCasse)
         bouton14.pack(pady=3)
-        boutonImport = tk.Button(col_droite, width=largeur_btn, text="Importer un plateau", font=("TaraType"), command=self.importer_fichier, bg="#B8B8B8")
+        boutonImport = tk.Button(col_droite, width=largeur_btn, text="Importer un plateau", font=("TaraType"), command=self.importer_fichier, bg="#B8B8B8", activebackground=self.bCasse, highlightbackground=self.bCasse)
         boutonImport.pack(pady=3)
 
         self.__jeu_frame.pack_forget()
