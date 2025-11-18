@@ -282,6 +282,16 @@ class Jeu:
             gagnant = "Pit Maléfique"
         return gagnant
 
+    def MAJJoueurText(self):
+        nb_joueur = self.__algorithmes.getJoueur()
+        if nb_joueur == 1:
+            joueur = "Pit"
+        elif nb_joueur == 2:
+            joueur = "Pit Maléfique"
+        self.__joueurText.set(f"Joueur : {joueur}")
+
+
+
     def exportPartie(self):
         chemin_fichier = filedialog.asksaveasfilename(
         defaultextension=".txt",
