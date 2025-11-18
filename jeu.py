@@ -1,5 +1,6 @@
 from algorithmes import Algorithmes
 import tkinter as tk
+import pygame
 from tkinter import filedialog
 from tkinter import messagebox
 from random import choice
@@ -11,6 +12,8 @@ class Jeu:
         self.__root = tk.Tk()
         self.__root.title("Jeu de Walter Zamkauskas")
         self.__root.geometry("800x600")
+
+        pygame.mixer.init()
 
         self.dico_couleur = {0 : "#000", 1 : "#FFF", 2 : "#000", 3 : "#BFBFBF"}
 
@@ -212,6 +215,7 @@ class Jeu:
                 
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.deplacerPion(self.__selection, (x, y))
+                    pygame.mixer.Sound("sons/capture.wav").play()
                     self.MAJGrille()
                     self.__action.set("Fire")
                     self.dessinerPossibles((x,y))
@@ -220,6 +224,7 @@ class Jeu:
             elif self.__action.get() == "Fire":
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.placerFleche((x,y))
+                    pygame.mixer.Sound("sons/capture.wav").play()
                     self.MAJGrille()
                     if self.__algorithmes.rejouer():
                         self.__algorithmes.setJoueur()
@@ -232,16 +237,20 @@ class Jeu:
                         self.terminerPartie()
 
 
-    def tourBot(self):        
-        # select 
+    def tourBot(self):
+
         pion_bot = self.__algorithmes.getPionBot()
         self.gererClic(bot=pion_bot)
 
-        # move 
+        self.__root.after(750, lambda: self._botMove(pion_bot))
+        
+    def _botMove(self, pion_bot):
         destination_pion = self.__algorithmes.getPlacementBot(pion_bot)
         self.gererClic(bot=destination_pion)
 
-        # fire 
+        self.__root.after(750, lambda: self._botFire(destination_pion))
+
+    def _botFire(self, destination_pion):
         destination_fleche = self.__algorithmes.getPlacementBot(destination_pion)
         self.gererClic(bot=destination_fleche)
 
