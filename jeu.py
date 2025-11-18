@@ -28,25 +28,25 @@ class Jeu:
 
 
     def page_menu(self):
-        self.__root.config(background="#F8F5E9")
+        #self.__root.config(background="#F8F5E9")
 
         self.__titre = tk.Label(self.__menu_frame, text="Icarius Game", font=("Olympus", 40, "bold"))
         self.__titre.pack(pady=20)
-        self.__taille_case_label = tk.Label(self.__menu_frame, text="Taille de case :")
+        self.__taille_case_label = tk.Label(self.__menu_frame, text="Taille de case :", font=("TaraType"))
         self.__taille_case_label.pack()
-        self.__taille_case_entree = tk.Entry(self.__menu_frame, textvariable=self.__taille_case)
+        self.__taille_case_entree = tk.Entry(self.__menu_frame, textvariable=self.__taille_case, font=("TaraType"))
         self.__taille_case_entree.pack(pady=5)
 
         self.__bot_frame = tk.Frame(self.__menu_frame)
         self.__bot_frame.pack()
         self.__bot = tk.BooleanVar(value=True)
-        self.__bot_label = tk.Label(self.__bot_frame, text="Jouer contre l'ordinateur ? ")
+        self.__bot_label = tk.Label(self.__bot_frame, text="Jouer contre l'ordinateur ? ", font=("TaraType"))
         self.__bot_check = tk.Checkbutton(self.__bot_frame, variable=self.__bot)
         self.__bot_label.pack(side="left")
         self.__bot_check.pack(side="right")
 
 
-        self.__taille_plateau_label = tk.Label(self.__menu_frame, text="Taille du plateau :")
+        self.__taille_plateau_label = tk.Label(self.__menu_frame, text="Taille du plateau :", font=("TaraType"))
         self.__taille_plateau_label.pack(pady=10)
 
         self.__colonnes_frame = tk.Frame(self.__menu_frame)
@@ -59,17 +59,17 @@ class Jeu:
         col_droite.pack(side="left", padx=10)
         largeur_btn = 12 
 
-        bouton6 = tk.Button(col_gauche, width=largeur_btn, text="6x6", command=lambda : self.lancer_jeu(6))
+        bouton6 = tk.Button(col_gauche, width=largeur_btn, text="6x6", font=("TaraType"), command=lambda : self.lancer_jeu(6))
         bouton6.pack(pady=3)
-        bouton8 = tk.Button(col_droite, width=largeur_btn, text="8x8", command=lambda : self.lancer_jeu(8))
+        bouton8 = tk.Button(col_droite, width=largeur_btn, text="8x8", font=("TaraType"), command=lambda : self.lancer_jeu(8))
         bouton8.pack(pady=3)
-        bouton10 = tk.Button(col_gauche, width=largeur_btn, text="10x10", command=lambda : self.lancer_jeu(10))
+        bouton10 = tk.Button(col_gauche, width=largeur_btn, text="10x10", font=("TaraType"), command=lambda : self.lancer_jeu(10))
         bouton10.pack(pady=3)
-        bouton12 = tk.Button(col_droite, width=largeur_btn, text="12x12", command=lambda : self.lancer_jeu(12))
+        bouton12 = tk.Button(col_droite, width=largeur_btn, text="12x12", font=("TaraType"), command=lambda : self.lancer_jeu(12))
         bouton12.pack(pady=3)
-        bouton14 = tk.Button(col_gauche, width=largeur_btn, text="14x14", command=lambda : self.lancer_jeu(14))
+        bouton14 = tk.Button(col_gauche, width=largeur_btn, text="14x14", font=("TaraType"), command=lambda : self.lancer_jeu(14))
         bouton14.pack(pady=3)
-        boutonImport = tk.Button(col_droite, width=largeur_btn, text="Importer un plateau", command=self.importer_fichier)
+        boutonImport = tk.Button(col_droite, width=largeur_btn, text="Importer un plateau", font=("TaraType"), command=self.importer_fichier)
         boutonImport.pack(pady=3)
 
         self.__jeu_frame.pack_forget()
@@ -91,14 +91,14 @@ class Jeu:
         
         self.MAJGrille()
         self.__joueurText = tk.StringVar()
-        self.__joueur_label = tk.Label(self.__jeu_frame, textvariable=self.__joueurText, bg="#F8F5E9")
+        self.__joueur_label = tk.Label(self.__jeu_frame, textvariable=self.__joueurText, fg="#000", font=("TaraType", 18), bg="#F8F5E9")
         self.MAJJoueurText()
         self.__joueur_label.pack(pady=10)
         self.__action = tk.StringVar(value="Choisir un pion")
-        self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action, bg="#F8F5E9")
+        self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action, fg="#000", font=("TaraType", 18), bg="#F8F5E9")
         self.__action_label.pack()
         
-        boutonExport = tk.Button(self.__jeu_frame, text="Sauvegarder", command=self.exportPartie, bg="#F8F5E9")
+        boutonExport = tk.Button(self.__jeu_frame, text="Sauvegarder", fg="#000", font=("TaraType", 18), bg="#F8F5E9", command=self.exportPartie)
         boutonExport.pack(pady=3)
         
         self.__root.geometry(f"{self.__largeur+60}x{self.__hauteur+160}")
