@@ -102,6 +102,8 @@ class Algorithmes:
 
     def pionJouable(self, coordonnees):
         x, y = coordonnees
+        if not (0 <= x < self._taille_plateau and 0 <= y < self._taille_plateau):
+            return False 
         return self._plateau[y][x] == self._joueur and self.pionPeutBouger(coordonnees)
 
 
