@@ -33,6 +33,7 @@ Un joueur perd la partie lorsqu’il ne peut plus déplacer aucun de ses pions.
 
 ## Architecture du projet
 Le projet est structuré autour de deux classes principales, conformément aux exigences du sujet :
+
 ` algorithmes.py ` contient toute la logique du jeu, sans aucun élément graphique :
  - Gestion du plateau
  - Chargement des configurations (six.txt, huit.txt, dix.txt, …)
