@@ -36,8 +36,8 @@ class Jeu:
 
         self.__bot_frame = tk.Frame(self.__menu_frame)
         self.__bot_frame.pack()
-        self.__bot = tk.BooleanVar(value=False)
-        self.__bot_label = tk.Label(self.__bot_frame, text="Enable bot opponent ?")
+        self.__bot = tk.BooleanVar(value=True)
+        self.__bot_label = tk.Label(self.__bot_frame, text="Jouer contre l'ordinateur ? ")
         self.__bot_check = tk.Checkbutton(self.__bot_frame, variable=self.__bot)
         self.__bot_label.pack(side="left")
         self.__bot_check.pack(side="right")
@@ -89,7 +89,7 @@ class Jeu:
         self.__joueur_label = tk.Label(self.__jeu_frame, textvariable=self.__joueurText)
         self.MAJJoueurText()
         self.__joueur_label.pack(pady=10)
-        self.__action = tk.StringVar(value="Select")
+        self.__action = tk.StringVar(value="Choisir un pion")
         self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action)
         self.__action_label.pack()
         
@@ -164,9 +164,9 @@ class Jeu:
             x1, y1 = x + marge, y + marge
             x2, y2 = x + taille_case - marge, y + taille_case - marge
 
-            if self.__action.get() == "Move":
+            if self.__action.get() == "Choisir une destination":
                 self.__canvas.create_oval(x1, y1, x2, y2, fill="#5CC9A7", outline='', tags="possible")
-            elif self.__action.get() == "Fire":
+            elif self.__action.get() == "Placer un nuage":
                 if self.__algorithmes._joueur == 1:
                     couleur = '#4191c3'
                 elif self.__algorithmes._joueur == 2:
@@ -198,14 +198,14 @@ class Jeu:
             if bot:
                 x, y = bot
 
-            if self.__action.get() == "Select":
+            if self.__action.get() == "Choisir un pion":
                 if self.__algorithmes.pionJouable((x,y)):
                     self.dessinerSelection((x, y))
                     self.__selection = (x, y)
-                    self.__action.set("Move")
+                    self.__action.set("Choisir une destination")
                     self.dessinerPossibles((x,y))
 
-            elif self.__action.get() == "Move":
+            elif self.__action.get() == "Choisir une destination":
                 if self.__algorithmes.pionJouable((x,y)):
                     self.MAJGrille()
                     self.dessinerSelection((x, y))
@@ -221,11 +221,11 @@ class Jeu:
                     son_move.play()
 
                     self.MAJGrille()
-                    self.__action.set("Fire")
+                    self.__action.set("Placer un nuage")
                     self.dessinerPossibles((x,y))
                     self.__selection = (x, y)
 
-            elif self.__action.get() == "Fire":
+            elif self.__action.get() == "Placer un nuage":
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.placerFleche((x,y))
 
@@ -235,7 +235,7 @@ class Jeu:
                     self.MAJGrille()
                     if self.__algorithmes.rejouer():
                         self.__algorithmes.setJoueur()
-                        self.__action.set("Select")
+                        self.__action.set("Choisir un pion")
                         # self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
                         self.MAJJoueurText()
 
@@ -270,7 +270,7 @@ class Jeu:
         if rejouer:
             self.__algorithmes.setPlateau(self.__algorithmes.initPlateau())
             self.__algorithmes.setJoueur(1)
-            self.__action.set("Select")
+            self.__action.set("Choisir un pion")
             self.MAJJoueurText()
             # self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
 
@@ -279,18 +279,29 @@ class Jeu:
             self.__root.quit()
 
     def quiGagne(self):
+        if self.__bot.get() :
+            textTemp = " (Ordinateur)"
+        else : 
+            textTemp = ""
+
         if self.__algorithmes.getGagnant() == 1:
             gagnant = "Pit"
         else:
-            gagnant = "Pit Maléfique"
+            gagnant = f"Pit Maléfique{textTemp}"
         return gagnant
 
     def MAJJoueurText(self):
         nb_joueur = self.__algorithmes.getJoueur()
+
+        if self.__bot.get() :
+            textTemp = " (Ordinateur)"
+        else : 
+            textTemp = ""
+
         if nb_joueur == 1:
             joueur = "Pit"
         elif nb_joueur == 2:
-            joueur = "Pit Maléfique"
+            joueur = f"Pit Maléfique{textTemp}"
         self.__joueurText.set(f"Joueur : {joueur}")
 
 
