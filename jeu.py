@@ -28,7 +28,9 @@ class Jeu:
 
 
     def page_menu(self):
-        self.__titre = tk.Label(self.__menu_frame, text="Menu", font=("Arial", 24, "bold"))
+        self.__root.config(background="#F8F5E9")
+
+        self.__titre = tk.Label(self.__menu_frame, text="Icarius Game", font=("Olympus", 40, "bold"))
         self.__titre.pack(pady=20)
         self.__taille_case_label = tk.Label(self.__menu_frame, text="Taille de case :")
         self.__taille_case_label.pack()
@@ -67,7 +69,7 @@ class Jeu:
         bouton12.pack(pady=3)
         bouton14 = tk.Button(col_gauche, width=largeur_btn, text="14x14", command=lambda : self.lancer_jeu(14))
         bouton14.pack(pady=3)
-        boutonImport = tk.Button(col_droite, width=largeur_btn, text="Import", command=self.importer_fichier)
+        boutonImport = tk.Button(col_droite, width=largeur_btn, text="Importer un plateau", command=self.importer_fichier)
         boutonImport.pack(pady=3)
 
         self.__jeu_frame.pack_forget()
