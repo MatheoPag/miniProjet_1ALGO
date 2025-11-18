@@ -98,7 +98,7 @@ class Jeu:
         self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action, fg="#000", font=("TaraType", 18), bg="#F8F5E9")
         self.__action_label.pack()
         
-        boutonExport = tk.Button(self.__jeu_frame, text="Sauvegarder", fg="#000", font=("TaraType", 18), bg="#F8F5E9", command=self.exportPartie)
+        boutonExport = tk.Button(self.__jeu_frame, text="Sauvegarder", fg="#000", font=("TaraType", 18), bg="#F8F5E9", command=self.exportPartie, activebackground="#F8F5E9", highlightbackground="#F8F5E9")
         boutonExport.pack(pady=3)
         
         self.__root.geometry(f"{self.__largeur+60}x{self.__hauteur+160}")
