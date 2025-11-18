@@ -22,6 +22,7 @@ class Jeu:
 
         self.__menu_frame = tk.Frame(self.__root)
         self.__jeu_frame = tk.Frame(self.__root)
+        self.__jeu_frame.config(background="#F8F5E9")
         self.page_menu()
         self.__root.mainloop()
 
@@ -79,7 +80,7 @@ class Jeu:
         self.__hauteur = taille_case * self.__algorithmes.getTaillePlateau()
         self.__rayon = taille_case * 0.75
         self.__canvas = tk.Canvas(self.__jeu_frame)
-        self.__canvas.config(width = self.__largeur, height = self.__hauteur, highlightthickness=1, bd=0, bg="#000")
+        self.__canvas.config(width = self.__largeur, height = self.__hauteur, highlightthickness=1, bd=0, bg="#E7F1E8")
         self.__canvas.pack()
         self.__canvas.bind("<Button-1>", self.gererClic)
         self.__selection = ()
@@ -114,6 +115,7 @@ class Jeu:
     def lancer_jeu(self, t):
         self.__algorithmes = Algorithmes(t)
         self.page_jeu()
+        self.__root.config(background="#F8F5E9")
 
 
     def MAJGrille(self):
