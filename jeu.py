@@ -85,9 +85,9 @@ class Jeu:
         self.__selection = ()
         
         self.MAJGrille()
-
-        self.__joueurText = tk.StringVar(value=f"Joueur : {self.__algorithmes.getJoueur()}")
+        self.__joueurText = tk.StringVar()
         self.__joueur_label = tk.Label(self.__jeu_frame, textvariable=self.__joueurText)
+        self.MAJJoueurText()
         self.__joueur_label.pack(pady=10)
         self.__action = tk.StringVar(value="Select")
         self.__action_label = tk.Label(self.__jeu_frame, textvariable=self.__action)
@@ -236,7 +236,9 @@ class Jeu:
                     if self.__algorithmes.rejouer():
                         self.__algorithmes.setJoueur()
                         self.__action.set("Select")
-                        self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
+                        # self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
+                        self.MAJJoueurText()
+
 
                         if self.__bot.get() and self.__algorithmes.getJoueur() == 2 :
                             self.tourBot()
@@ -269,7 +271,8 @@ class Jeu:
             self.__algorithmes.setPlateau(self.__algorithmes.initPlateau())
             self.__algorithmes.setJoueur(1)
             self.__action.set("Select")
-            self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
+            self.MAJJoueurText()
+            # self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
 
             self.MAJGrille()
         else : 
