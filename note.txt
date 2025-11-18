@@ -23,7 +23,7 @@ Cahier des charges v2 :
     Version 1 : 
         Inchanger
     Version 2 : 
-        On peut manger  manger un pion (ami ou adverse) -> IMPORTANT : On ne peut toujours pas sauter au dessus, juste se palcer sur un pion (ce qui le mange), mais pas aller plus loin.
+        On peut manger manger un pion (ami ou adverse) -> IMPORTANT : On ne peut toujours pas sauter au dessus, juste se palcer sur un pion (ce qui le mange), mais pas aller plus loin.
         Le mouvement des fleches est inchanger.
 
 
@@ -37,4 +37,4 @@ Animations visuelles et/ou sonores lors du déplacement des pions et des tirs.
 
 A faire :
         Nettoyage final du code
-        
+        faire le style de la page
