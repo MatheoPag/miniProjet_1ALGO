@@ -38,4 +38,3 @@ Animations visuelles et/ou sonores lors du déplacement des pions et des tirs.
 
 ## A faire :
      - Nettoyage final du code
-     - faire le style de la page
