@@ -126,6 +126,11 @@ class Algorithmes:
                 y += dy
 
         return cases_possibles
+    
+
+    # Ajout pour éviter bug dans V2 (à supprimer dans la V1)
+    def getTirsPossibles(self, coordonnees):
+        self.getCasesPossibles(coordonnees)
 
 
     def getPionsJoueur(self, joueur):

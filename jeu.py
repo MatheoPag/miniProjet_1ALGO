@@ -237,9 +237,9 @@ class Jeu:
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.deplacerPion(self.__selection, (x, y))
 
-                    son_move = pygame.mixer.Sound("sons/bruitage/move.wav")
-                    son_move.set_volume(1)  
-                    son_move.play()
+                    son_deplacement = pygame.mixer.Sound("sons/bruitage/deplacement.wav")
+                    son_deplacement.set_volume(1)  
+                    son_deplacement.play()
 
                     self.MAJGrille()
                     self.__action.set("Placer un nuage")
@@ -250,9 +250,9 @@ class Jeu:
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.placerFleche((x,y))
 
-                    son_cloud = pygame.mixer.Sound("sons/bruitage/cloud.wav")
-                    son_cloud.set_volume(0.2)  
-                    son_cloud.play()
+                    son_nuage = pygame.mixer.Sound("sons/bruitage/nuage.wav")
+                    son_nuage.set_volume(0.2)  
+                    son_nuage.play()
                     self.MAJGrille()
                     if self.__algorithmes.rejouer():
                         self.__algorithmes.setJoueur()
