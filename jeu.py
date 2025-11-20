@@ -44,7 +44,7 @@ class Jeu:
     def page_menu(self):
         #self.__root.config(background=self.bCasse)
 
-        self.__titre = tk.Label(self.__menu_frame, text="Icarius Game", fg="#000", font=("Olympus", 60, "bold"), bg=self.bCasse)
+        self.__titre = tk.Label(self.__menu_frame, text="Amazons's Game", fg="#000", font=("Olympus", 60, "bold"), bg=self.bCasse)
         self.__titre.pack(pady=20, padx=50)
         self.__taille_case_label = tk.Label(self.__menu_frame, text="Taille de case :", fg="#000", font=("RomanSD"), bg=self.bCasse)
         self.__taille_case_label.pack()
