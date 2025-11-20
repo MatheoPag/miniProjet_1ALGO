@@ -121,6 +121,8 @@ class Algorithmes:
                 if self._plateau[y][x] == 3 - self._joueur or self._plateau[y][x] == self._joueur:
                     cases_possibles.append((x, y))
                     break
+                elif self._plateau[y][x] == 3:
+                    break
                 cases_possibles.append((x, y))
                 x += dx
                 y += dy
@@ -188,7 +190,9 @@ class Algorithmes:
         autreJoueur = self.getAutreJoueur()
         nb_mouv_j1 = 0
         nb_mouv_j2 = 0
+        pion_present = 0
 
+        # Check si mouvement possible
         for y in range(self._taille_plateau):
             for x in range(self._taille_plateau):
                 if self._plateau[y][x] == self._joueur:
@@ -196,13 +200,23 @@ class Algorithmes:
                 elif self._plateau[y][x] == autreJoueur:
                     nb_mouv_j2 += len(self.getCasesPossibles((x, y)))
 
+        # Check si pion encore présent
+        for y in range(self._taille_plateau):
+            for x in range(self._taille_plateau):
+                if self._plateau[y][x] == autreJoueur:
+                    pion_present += 1
+        print(pion_present)
+
         if nb_mouv_j1 == 0 or nb_mouv_j2 == 0:
             if nb_mouv_j1 > 0:
                 self.__gagnant = self._joueur
             elif nb_mouv_j2 > 0:
                 self.__gagnant = autreJoueur
             return False
-        
+        elif pion_present == 0:
+            self.__gagnant = self._joueur
+            return False
+
         return True
 
 

@@ -186,7 +186,10 @@ class Jeu:
             x2, y2 = x + taille_case - marge, y + taille_case - marge
 
             if self.__action.get() == "Choisir une destination":
-                self.__canvas.create_oval(x1, y1, x2, y2, fill="#5CC9A7", outline='', tags="possible")
+                if self.__algorithmes._plateau[case[0]][case[1]] == self.__algorithmes._joueur:
+                    self.__canvas.create_oval(x1, y1, x2, y2, fill="#C95C5C", outline='', tags="possible")
+                else:
+                    self.__canvas.create_oval(x1, y1, x2, y2, fill="#5CC9A7", outline='', tags="possible")
 
     def dessinerTirsPossibles(self, coordonnees):
         self.__canvas.delete("possible")
@@ -250,9 +253,13 @@ class Jeu:
                     son_move.play()
 
                     self.MAJGrille()
-                    self.__action.set("Placer un nuage")
-                    self.dessinerTirsPossibles((x,y))
-                    self.__selection = (x, y)
+                
+                    if self.__algorithmes.rejouer():
+                        self.__action.set("Placer un nuage")
+                        self.dessinerTirsPossibles((x,y))
+                        self.__selection = (x, y)
+                    else:
+                        self.terminerPartie()
 
             elif self.__action.get() == "Placer un nuage":
                 if self.__algorithmes.tirPossible(self.__selection, (x, y)):
@@ -261,7 +268,9 @@ class Jeu:
                     son_cloud = pygame.mixer.Sound("sons/bruitage/cloud.wav")
                     son_cloud.set_volume(0.2)  
                     son_cloud.play()
+
                     self.MAJGrille()
+
                     if self.__algorithmes.rejouer():
                         self.__algorithmes.setJoueur()
                         self.__action.set("Choisir un pion")
