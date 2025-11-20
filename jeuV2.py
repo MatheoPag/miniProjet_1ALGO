@@ -185,9 +185,19 @@ class Jeu:
             x1, y1 = x + marge, y + marge
             x2, y2 = x + taille_case - marge, y + taille_case - marge
 
+            centre_x = x + taille_case / 2
+            centre_y = y + taille_case / 2
+
             if self.__action.get() == "Choisir une destination":
                 if self.__algorithmes._plateau[case[1]][case[0]] == 1 or self.__algorithmes._plateau[case[1]][case[0]] == 2:
-                    self.__canvas.create_oval(x1, y1, x2, y2, fill="#C95C5C", outline='', tags="possible")
+                    image = Image.open("images/cible-rouge.png").resize((taille_case - 25, taille_case - 25)) 
+                    img_tk = ImageTk.PhotoImage(image)
+                    self.images_cache.append(img_tk)
+                    self.__canvas.create_image(
+                        centre_x, centre_y,
+                        image=img_tk,
+                        anchor="center"
+                    )
                 else:
                     self.__canvas.create_oval(x1, y1, x2, y2, fill="#5CC9A7", outline='', tags="possible")
 
