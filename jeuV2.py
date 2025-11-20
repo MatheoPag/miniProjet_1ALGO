@@ -1,5 +1,4 @@
-from algorithmesV2 import AlgorithmesV2
-from algorithmesV2 import Algorithmes
+from algorithmesV2 import *
 import tkinter as tk
 import pygame
 from tkinter import filedialog

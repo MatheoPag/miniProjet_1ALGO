@@ -364,6 +364,27 @@ class Algorithmes:
         return cases_possibles
 
 
+    def getTirsPossibles(self, coordonnees):
+        x0, y0 = coordonnees
+
+        directions = [(-1,-1), (-1,0), (-1,1),
+                    (0,-1),          (0,1),
+                    (1,-1), (1,0), (1,1)]
+        
+        tirs_possibles = []
+
+        for dx, dy in directions:
+            x, y = x0 + dx, y0 + dy
+            while 0 <= x < self._taille_plateau and 0 <= y < self._taille_plateau:
+                if self._plateau[y][x] !=0:
+                    break
+                tirs_possibles.append((x, y))
+                x += dx
+                y += dy
+
+        return tirs_possibles
+    
+
     def getPionsJoueur(self, joueur):
         liste_pion = []
         for y in range(self._taille_plateau):
@@ -376,6 +397,8 @@ class Algorithmes:
     def casePossible(self, actuel, futur):
         return futur in self.getCasesPossibles(actuel)
 
+    def tirPossible(self, actuel, futur):
+        return futur in self.getTirsPossibles(actuel)
 
     def deplacerPion(self, actuel, futur):
         x0, y0 = actuel
