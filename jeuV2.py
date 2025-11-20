@@ -47,6 +47,15 @@ class Jeu:
 
         self.__titre = tk.Label(self.__menu_frame, text="Amazons's Game", fg="#000", font=("Olympus", 60, "bold"), bg=self.bCasse)
         self.__titre.pack(pady=20, padx=50)
+        
+        self.__version_frame = tk.Frame(self.__menu_frame, bg=self.bCasse)
+        self.__version_frame.pack()
+        self.__version = tk.BooleanVar(value=True)
+        self.__version_label = tk.Label(self.__version_frame, text="Version 1 (non coché) / Version 2 (coché) ", fg="#000", font=("RomanSD"), bg=self.bCasse)
+        self.__version_check = tk.Checkbutton(self.__version_frame, variable=self.__version, bg=self.bCasse, highlightthickness=0, activebackground=self.bCasse, highlightbackground=self.bCasse)
+        self.__version_label.pack(side="left", pady=5)
+        self.__version_check.pack(side="right", pady=5)
+
         self.__taille_case_label = tk.Label(self.__menu_frame, text="Taille de case :", fg="#000", font=("RomanSD"), bg=self.bCasse)
         self.__taille_case_label.pack()
         self.__taille_case_entree = tk.Entry(self.__menu_frame, textvariable=self.__taille_case, fg="#000", font=("RomanSD"))
@@ -61,13 +70,6 @@ class Jeu:
         self.__bot_label.pack(side="left")
         self.__bot_check.pack(side="right")
 
-        self.__version_frame = tk.Frame(self.__menu_frame, bg=self.bCasse)
-        self.__version_frame.pack()
-        self.__version = tk.BooleanVar(value=True)
-        self.__version_label = tk.Label(self.__version_frame, text="Version 1 (non coché) / Version 2 (coché) ", fg="#000", font=("RomanSD"), bg=self.bCasse)
-        self.__version_check = tk.Checkbutton(self.__version_frame, variable=self.__version, bg=self.bCasse, highlightthickness=0, activebackground=self.bCasse, highlightbackground=self.bCasse)
-        self.__version_label.pack(side="left", pady=5)
-        self.__version_check.pack(side="right", pady=5)
 
         self.__taille_plateau_label = tk.Label(self.__menu_frame, text="Taille du plateau :", fg="#000", font=("RomanSD"), bg=self.bCasse)
         self.__taille_plateau_label.pack(pady=10)
