@@ -286,6 +286,9 @@ class Jeu:
 
 
     def terminerPartie(self):
+        son_cloud = pygame.mixer.Sound(self.musiqueGagnant())
+        son_cloud.set_volume(0.5)  
+        son_cloud.play()
         messagebox.showinfo(parent=self.__root, message=f"Gagnant : {self.quiGagne()}")
         rejouer = messagebox.askyesno(parent=self.__root, message=f"Voulez vous rejouer ?")
         if rejouer:
@@ -310,6 +313,13 @@ class Jeu:
         else:
             gagnant = f"Pit Maléfique{textTemp}"
         return gagnant
+    
+    def musiqueGagnant(self):
+        if self.__algorithmes.getGagnant() == 1:
+            musique = "sons/pit/vc_pit_win02.wav"
+        else:
+            musique = "sons/darkpit/vc_pitb_win03.wav"
+        return musique
 
     def MAJJoueurText(self):
         nb_joueur = self.__algorithmes.getJoueur()
