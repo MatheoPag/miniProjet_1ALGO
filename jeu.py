@@ -286,9 +286,9 @@ class Jeu:
 
 
     def terminerPartie(self):
-        son_cloud = pygame.mixer.Sound(self.musiqueGagnant())
-        son_cloud.set_volume(0.5)  
-        son_cloud.play()
+        son_victoire = pygame.mixer.Sound(self.musiqueGagnant())
+        son_victoire.set_volume(0.5)  
+        son_victoire.play()
         messagebox.showinfo(parent=self.__root, message=f"Gagnant : {self.quiGagne()}")
         rejouer = messagebox.askyesno(parent=self.__root, message=f"Voulez vous rejouer ?")
         if rejouer:
