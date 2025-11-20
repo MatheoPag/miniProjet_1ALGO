@@ -270,8 +270,6 @@ class Jeu:
             elif self.__action.get() == "Choisir une destination":
                 
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
-                    self.__algorithmes.deplacerPion(self.__selection, (x, y))
-
                     if self.__algorithmes._plateau[y][x] == 0:
                         son_deplacement = pygame.mixer.Sound("sons/bruitage/deplacement.wav")
                         son_deplacement.set_volume(1)  
@@ -281,6 +279,7 @@ class Jeu:
                         son_capture.set_volume(1)  
                         son_capture.play()
 
+                    self.__algorithmes.deplacerPion(self.__selection, (x, y))
                     self.MAJGrille()
 
                     if self.__algorithmes.rejouer():

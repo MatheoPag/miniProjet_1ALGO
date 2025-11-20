@@ -383,7 +383,7 @@ class Algorithmes:
                 y += dy
 
         return tirs_possibles
-    
+
 
     def getPionsJoueur(self, joueur):
         liste_pion = []
