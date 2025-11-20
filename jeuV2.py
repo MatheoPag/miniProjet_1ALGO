@@ -186,7 +186,7 @@ class Jeu:
             x2, y2 = x + taille_case - marge, y + taille_case - marge
 
             if self.__action.get() == "Choisir une destination":
-                if self.__algorithmes._plateau[case[0]][case[1]] == self.__algorithmes._joueur:
+                if self.__algorithmes._plateau[case[1]][case[0]] == 1 or self.__algorithmes._plateau[case[1]][case[0]] == 2:
                     self.__canvas.create_oval(x1, y1, x2, y2, fill="#C95C5C", outline='', tags="possible")
                 else:
                     self.__canvas.create_oval(x1, y1, x2, y2, fill="#5CC9A7", outline='', tags="possible")
@@ -248,7 +248,7 @@ class Jeu:
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.deplacerPion(self.__selection, (x, y))
 
-                    if self.__algorithmes._plateau[x][y] == 0:
+                    if self.__algorithmes._plateau[y][x] == 0:
                         son_deplacement = pygame.mixer.Sound("sons/bruitage/deplacement.wav")
                         son_deplacement.set_volume(1)  
                         son_deplacement.play()
