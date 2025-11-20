@@ -1,6 +1,6 @@
 from copy import deepcopy
 from random import choice
-class Algorithmes:
+class AlgorithmesV2:
     def __init__(self, taille_plateau, fichier_personnalise=None):
         self._taille_plateau = taille_plateau
         self.__fichier_personnalise = fichier_personnalise
