@@ -187,7 +187,21 @@ class Jeu:
 
             if self.__action.get() == "Choisir une destination":
                 self.__canvas.create_oval(x1, y1, x2, y2, fill="#5CC9A7", outline='', tags="possible")
-            elif self.__action.get() == "Placer un nuage":
+
+    def dessinerTirsPossibles(self, coordonnees):
+        self.__canvas.delete("possible")
+        x, y = coordonnees
+        liste = self.__algorithmes.getTirsPossibles(coordonnees)
+        taille_case = self.__taille_case.get()
+        marge = self.__taille_case.get()*0.6
+        for case in liste:
+            x = case[0] * taille_case
+            y = case[1] * taille_case
+
+            x1, y1 = x + marge, y + marge
+            x2, y2 = x + taille_case - marge, y + taille_case - marge
+
+            if self.__action.get() == "Placer un nuage":
                 if self.__algorithmes._joueur == 1:
                     couleur = '#4191c3'
                 elif self.__algorithmes._joueur == 2:
@@ -227,12 +241,6 @@ class Jeu:
                     self.dessinerPossibles((x,y))
 
             elif self.__action.get() == "Choisir une destination":
-                if self.__algorithmes.pionJouable((x,y)):
-                    self.MAJGrille()
-                    self.dessinerSelection((x, y))
-                    self.__selection = (x, y)
-                    self.dessinerPossibles((x,y))
-                    return 
                 
                 if self.__algorithmes.casePossible(self.__selection, (x, y)):
                     self.__algorithmes.deplacerPion(self.__selection, (x, y))
@@ -243,11 +251,11 @@ class Jeu:
 
                     self.MAJGrille()
                     self.__action.set("Placer un nuage")
-                    self.dessinerPossibles((x,y))
+                    self.dessinerTirsPossibles((x,y))
                     self.__selection = (x, y)
 
             elif self.__action.get() == "Placer un nuage":
-                if self.__algorithmes.casePossible(self.__selection, (x, y)):
+                if self.__algorithmes.tirPossible(self.__selection, (x, y)):
                     self.__algorithmes.placerFleche((x,y))
 
                     son_cloud = pygame.mixer.Sound("sons/bruitage/cloud.wav")
