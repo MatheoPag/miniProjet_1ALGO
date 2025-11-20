@@ -1,5 +1,5 @@
 from algorithmesV2 import AlgorithmesV2
-from algorithmes import Algorithmes
+from algorithmesV2 import Algorithmes
 import tkinter as tk
 import pygame
 from tkinter import filedialog
@@ -47,7 +47,7 @@ class Jeu:
 
         self.__titre = tk.Label(self.__menu_frame, text="Amazons's Game", fg="#000", font=("Olympus", 60, "bold"), bg=self.bCasse)
         self.__titre.pack(pady=20, padx=50)
-        
+
         self.__version_frame = tk.Frame(self.__menu_frame, bg=self.bCasse)
         self.__version_frame.pack()
         self.__version = tk.BooleanVar(value=True)
