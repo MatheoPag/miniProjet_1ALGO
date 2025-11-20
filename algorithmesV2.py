@@ -172,14 +172,6 @@ class Algorithmes:
         self._plateau[y0][x0] = 0
         self._plateau[y1][x1] = self._joueur
 
-    # def mangerPion(self, actuel, futur):
-    #     x0, y0 = actuel
-    #     x1, y1 = futur
-    #     joueurEnnemi = 3 - self._joueur 
-    #     if self._plateau[y1][x1] == joueurEnnemi:
-    #         self._plateau[y0][x0] = 0
-    #         self._plateau[y1][x1] = self._joueur
-
 
     def placerFleche(self, case):
         x_fleche, y_fleche = case
@@ -227,7 +219,7 @@ class Algorithmes:
 
 
     def getPlacementBot(self, actuel):
-        return choice(self.getCasesPossibles(actuel))
+        return choice(self.getTirsPossibles(actuel))
 
 
     def getGagnant(self):
