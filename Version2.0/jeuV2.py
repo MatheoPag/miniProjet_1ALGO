@@ -44,22 +44,19 @@ class Jeu:
     def page_menu(self):
         #self.__root.config(background=self.bCasse)
 
-        self.__titre = tk.Label(self.__menu_frame, text="Amazons's Game", fg="#000", font=("Olympus", 60, "bold"), bg=self.bCasse)
-        self.__titre.pack(pady=20, padx=50)
+        self.__titre = tk.Label(self.__menu_frame, text="Amazons Game", fg="#000", font=("Olympus", 60, "bold"), bg=self.bCasse)
+        self.__titre.pack(pady=15, padx=50)
+
+        self.__optionLabel = tk.Label(self.__menu_frame, text="Options :", fg="#000", font=("RomanSD", 15, "bold"), bg=self.bCasse)
+        self.__optionLabel.pack(pady=5)
 
         self.__version_frame = tk.Frame(self.__menu_frame, bg=self.bCasse)
         self.__version_frame.pack()
         self.__version = tk.BooleanVar(value=True)
-        self.__version_label = tk.Label(self.__version_frame, text="Version 1 (non coché) / Version 2 (coché) ", fg="#000", font=("RomanSD"), bg=self.bCasse)
+        self.__version_label = tk.Label(self.__version_frame, text="Manger pion ", fg="#000", font=("RomanSD"), bg=self.bCasse)
         self.__version_check = tk.Checkbutton(self.__version_frame, variable=self.__version, bg=self.bCasse, highlightthickness=0, activebackground=self.bCasse, highlightbackground=self.bCasse)
         self.__version_label.pack(side="left", pady=5)
         self.__version_check.pack(side="right", pady=5)
-
-        self.__taille_case_label = tk.Label(self.__menu_frame, text="Taille de case :", fg="#000", font=("RomanSD"), bg=self.bCasse)
-        self.__taille_case_label.pack()
-        self.__taille_case_entree = tk.Entry(self.__menu_frame, textvariable=self.__taille_case, fg="#000", font=("RomanSD"))
-        self.__taille_case_entree.config(bg=self.beige, highlightbackground=self.bCasse)
-        self.__taille_case_entree.pack(pady=5)
 
         self.__bot_frame = tk.Frame(self.__menu_frame, bg=self.bCasse)
         self.__bot_frame.pack()
@@ -69,12 +66,19 @@ class Jeu:
         self.__bot_label.pack(side="left")
         self.__bot_check.pack(side="right")
 
+        self.__taille_case_frame = tk.Frame(self.__menu_frame, bg=self.bCasse)
+        self.__taille_case_frame.pack()
+        self.__taille_case_label = tk.Label(self.__taille_case_frame, text="Taille de case :", fg="#000", font=("RomanSD"), bg=self.bCasse)
+        self.__taille_case_label.pack(side="left")
+        self.__taille_case_entree = tk.Entry(self.__taille_case_frame, textvariable=self.__taille_case, fg="#000", font=("RomanSD"))
+        self.__taille_case_entree.config(bg=self.beige, highlightbackground=self.bCasse, width=3)
+        self.__taille_case_entree.pack(side="right", padx=15)
 
-        self.__taille_plateau_label = tk.Label(self.__menu_frame, text="Taille du plateau :", fg="#000", font=("RomanSD"), bg=self.bCasse)
-        self.__taille_plateau_label.pack(pady=10)
+        self.__taille_plateau_label = tk.Label(self.__menu_frame, text="Taille du plateau :", fg="#000", font=("RomanSD", 15, "bold"), bg=self.bCasse)
+        self.__taille_plateau_label.pack(pady=15)
 
         self.__colonnes_frame = tk.Frame(self.__menu_frame, bg=self.bCasse)
-        self.__colonnes_frame.pack(pady=10)
+        self.__colonnes_frame.pack()#
 
         col_gauche = tk.Frame(self.__colonnes_frame, bg=self.bCasse)
         col_gauche.pack(side="left", padx=10)
@@ -95,8 +99,11 @@ class Jeu:
         bouton12.pack(pady=3)
         bouton14 = tk.Button(col_gauche, width=largeur_btn, text="14x14", font=("RomanSD"), command=lambda : self.lancer_jeu(14), bg=couleur_btn, activebackground=self.bCasse, highlightbackground=self.bCasse)
         bouton14.pack(pady=3)
-        boutonImport = tk.Button(col_droite, width=largeur_btn, text="Importer un plateau", font=("RomanSD"), command=self.importer_fichier, bg="#B8B8B8", activebackground=self.bCasse, highlightbackground=self.bCasse)
+        boutonImport = tk.Button(col_droite, width=largeur_btn, text="Importer plateau", font=("RomanSD"), command=self.importer_fichier, bg="#B8B8B8", activebackground=self.bCasse, highlightbackground=self.bCasse)
         boutonImport.pack(pady=3)
+
+        space = tk.Frame(self.__menu_frame)
+        space.pack(pady=10)
 
         self.__jeu_frame.pack_forget()
         self.__menu_frame.pack(padx=150, pady=75)
