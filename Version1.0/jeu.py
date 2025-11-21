@@ -75,8 +75,7 @@ class Jeu:
         largeur_btn = 18
         couleur_btn = self.beige
 
-        bouton6 = tk.Button(col_gauche, width=largeur_btn, text="6x6", font=("RomanSD"), command=lambda : self.lancer_jeu(6), bg=couleur_btn, activebackground=self.bCasse, highlightbackground=self.bCasse,
-                            relief="flat", borderwidth=0, highlightthickness=0)
+        bouton6 = tk.Button(col_gauche, width=largeur_btn, text="6x6", font=("RomanSD"), command=lambda : self.lancer_jeu(6), bg=couleur_btn, activebackground=self.bCasse, highlightbackground=self.bCasse)
         bouton6.pack(pady=3)
         bouton8 = tk.Button(col_droite, width=largeur_btn, text="8x8", font=("RomanSD"), command=lambda : self.lancer_jeu(8), bg=couleur_btn, activebackground=self.bCasse, highlightbackground=self.bCasse)
         bouton8.pack(pady=3)
