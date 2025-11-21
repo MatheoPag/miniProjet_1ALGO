@@ -137,17 +137,21 @@ class Jeu:
             filetypes=[("Fichiers texte", "*.txt")]
         )
         if chemin_fichier:
-            self.__algorithmes = Algorithmes(None, chemin_fichier)
+            # self.__algorithmes = Algorithmes(None, chemin_fichier)
+            if self.__version.get():
+                self.__algorithmes = AlgorithmesV2(None, chemin_fichier)
+            else:
+                self.__algorithmes = Algorithmes(None, chemin_fichier)
             self.page_jeu()
 
 
     def lancer_jeu(self, t):
         if self.__version.get():
-            lancer_version = AlgorithmesV2
+            self.__algorithmes = AlgorithmesV2(t)
         else:
-            lancer_version = Algorithmes
+            self.__algorithmes = Algorithmes(t)
 
-        self.__algorithmes = lancer_version(t)
+        # self.__algorithmes = lancer_version(t)
         self.page_jeu()
 
 
@@ -320,13 +324,13 @@ class Jeu:
         self.__root.after(750, lambda: self._botMove(pion_bot))
         
     def _botMove(self, pion_bot):
-        destination_pion = self.__algorithmes.getPlacementBot(pion_bot)
+        destination_pion = self.__algorithmes.getPlacementPionBot(pion_bot)
         self.gererClic(bot=destination_pion)
 
         self.__root.after(750, lambda: self._botFire(destination_pion))
 
     def _botFire(self, destination_pion):
-        destination_fleche = self.__algorithmes.getPlacementBot(destination_pion)
+        destination_fleche = self.__algorithmes.getPlacementNuageBot(destination_pion)
         self.gererClic(bot=destination_fleche)
 
 
@@ -341,8 +345,6 @@ class Jeu:
             self.__algorithmes.setJoueur(1)
             self.__action.set("Choisir un pion")
             self.MAJJoueurText()
-            # self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
-
             self.MAJGrille()
         else : 
             self.__root.quit()
