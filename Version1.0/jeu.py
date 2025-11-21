@@ -21,7 +21,6 @@ class Jeu:
 
         self.__root = tk.Tk()
         self.__root.title("Jeu de Walter Zamkauskas")
-        # self.__root.geometry("800x600")
         self.__root.config(background=self.bCasse)
         pygame.mixer.init()
 
@@ -42,7 +41,6 @@ class Jeu:
         self.__root.tk.call("font", "create", police_nom, "-family", police_nom, "-size", 14, "-weight", "normal", "-file", font_path)
 
     def page_menu(self):
-        #self.__root.config(background=self.bCasse)
 
         self.__titre = tk.Label(self.__menu_frame, text="Amazons Game", fg="#000", font=("Olympus", 60, "bold"), bg=self.bCasse)
         self.__titre.pack(pady=20, padx=50)
@@ -256,7 +254,6 @@ class Jeu:
                     if self.__algorithmes.rejouer():
                         self.__algorithmes.setJoueur()
                         self.__action.set("Choisir un pion")
-                        # self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
                         self.MAJJoueurText()
 
 
@@ -295,7 +292,6 @@ class Jeu:
             self.__algorithmes.setJoueur(1)
             self.__action.set("Choisir un pion")
             self.MAJJoueurText()
-            # self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
 
             self.MAJGrille()
         else : 

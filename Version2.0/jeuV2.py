@@ -42,7 +42,6 @@ class Jeu:
         self.__root.tk.call("font", "create", police_nom, "-family", police_nom, "-size", 14, "-weight", "normal", "-file", font_path)
 
     def page_menu(self):
-        #self.__root.config(background=self.bCasse)
 
         self.__titre = tk.Label(self.__menu_frame, text="Amazons Game", fg="#000", font=("Olympus", 60, "bold"), bg=self.bCasse)
         self.__titre.pack(pady=15, padx=50)
@@ -143,7 +142,6 @@ class Jeu:
             filetypes=[("Fichiers texte", "*.txt")]
         )
         if chemin_fichier:
-            # self.__algorithmes = Algorithmes(None, chemin_fichier)
             if self.__version.get():
                 self.__algorithmes = AlgorithmesV2(None, chemin_fichier)
             else:
@@ -157,7 +155,6 @@ class Jeu:
         else:
             self.__algorithmes = Algorithmes(t)
 
-        # self.__algorithmes = lancer_version(t)
         self.page_jeu()
 
 
@@ -312,9 +309,7 @@ class Jeu:
                     if self.__algorithmes.rejouer():
                         self.__algorithmes.setJoueur()
                         self.__action.set("Choisir un pion")
-                        # self.__joueurText.set(f"Joueur : {self.__algorithmes.getJoueur()}")
                         self.MAJJoueurText()
-
 
                         if self.__bot.get() and self.__algorithmes.getJoueur() == 2 :
                             self.tourBot()
@@ -355,6 +350,7 @@ class Jeu:
         else : 
             self.__root.quit()
 
+
     def quiGagne(self):
         if self.__bot.get() :
             textTemp = " (Ordinateur)"
@@ -366,13 +362,15 @@ class Jeu:
         else:
             gagnant = f"Pit Maléfique{textTemp}"
         return gagnant
-    
+
+
     def musiqueGagnant(self):
         if self.__algorithmes.getGagnant() == 1:
             musique = "sons/pit/vc_pit_win02.wav"
         else:
             musique = "sons/darkpit/vc_pitb_win03.wav"
         return musique
+
 
     def MAJJoueurText(self):
         nb_joueur = self.__algorithmes.getJoueur()
@@ -387,7 +385,6 @@ class Jeu:
         elif nb_joueur == 2:
             joueur = f"Pit Maléfique{textTemp}"
         self.__joueurText.set(f"Joueur : {joueur}")
-
 
 
     def exportPartie(self):
