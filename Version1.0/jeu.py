@@ -95,7 +95,6 @@ class Jeu:
         taille_case = self.__taille_case.get()
         self.__largeur = taille_case * self.__algorithmes.getTaillePlateau()
         self.__hauteur = taille_case * self.__algorithmes.getTaillePlateau()
-        self.__rayon = taille_case * 0.75
         self.__canvas = tk.Canvas(self.__jeu_frame)
         self.__canvas.config(width = self.__largeur, height = self.__hauteur, highlightthickness=1, bd=0, bg=self.bCasse)
         self.__canvas.pack()
