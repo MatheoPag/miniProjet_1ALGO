@@ -24,7 +24,7 @@ class Jeu:
         self.__root.config(background=self.bCasse)
         pygame.mixer.init()
 
-        self.__taille_case = tk.IntVar(value=75)
+        self.__taille_case = tk.IntVar(value=125)
         self.__algorithmes = None
 
         self.__menu_frame = tk.Frame(self.__root)
@@ -147,7 +147,7 @@ class Jeu:
                 centre_y = start_r[1] + taille_case / 2
 
                 if case in [1, 2]: 
-                    dico_chemin = {1: "images/head-pit.png", 2:"images/head-darkpit.png"}
+                    dico_chemin = {1: "images/leo.png", 2:"images/andy.png"}
                     image = Image.open(dico_chemin[case]).resize((taille_case - 4, taille_case - 4)) 
                     img_tk = ImageTk.PhotoImage(image)
                     self.images_cache.append(img_tk)
@@ -158,7 +158,7 @@ class Jeu:
                     )
 
                 if case == 3:
-                    image = Image.open("images/nuage.png").resize((taille_case - 4, taille_case - 4)) 
+                    image = Image.open("images/vincent_remy.png").resize((taille_case - 4, taille_case - 4)) 
                     img_tk = ImageTk.PhotoImage(image)
                     self.images_cache.append(img_tk)
                     self.__canvas.create_image(

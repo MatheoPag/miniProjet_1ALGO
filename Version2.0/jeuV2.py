@@ -174,7 +174,7 @@ class Jeu:
                 centre_y = start_r[1] + taille_case / 2
 
                 if case in [1, 2]: 
-                    dico_chemin = {1: "images/head-pit.png", 2:"images/head-darkpit.png"}
+                    dico_chemin = {1: "images/leo.png", 2:"images/andy.png"}
                     image = Image.open(dico_chemin[case]).resize(
                         (taille_case - 4, taille_case - 4)
                         ) 
@@ -187,7 +187,7 @@ class Jeu:
                     )
 
                 if case == 3:
-                    image = Image.open("images/nuage.png").resize(
+                    image = Image.open("images/vincent_remy.png").resize(
                         (taille_case - 4, taille_case - 4)
                         ) 
                     img_tk = ImageTk.PhotoImage(image)
@@ -375,9 +375,9 @@ class Jeu:
 
     def musiqueGagnant(self):
         if self.__algorithmes.getGagnant() == 1:
-            musique = "sons/pit/vc_pit_win02.wav"
+            musique = "sons/pit/m-e-o-w.wav"
         else:
-            musique = "sons/darkpit/vc_pitb_win03.wav"
+            musique = "sons/darkpit/aller-ftg.wav"
         return musique
 
 
