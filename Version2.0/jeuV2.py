@@ -309,7 +309,7 @@ class Jeu:
                 if self.__algorithmes.tirPossible(self.__selection, (x, y)):
                     self.__algorithmes.placerFleche((x,y))
 
-                    son_nuage = pygame.mixer.Sound("sons/bruitage/nuage.wav")
+                    son_nuage = pygame.mixer.Sound("sons/bruitage/totaly-spies.mp3")
                     son_nuage.set_volume(0.2)  
                     son_nuage.play()
 
