@@ -268,7 +268,7 @@ class Jeu:
         self.gererClic(bot=pion_bot)
 
         self.__root.after(750, lambda: self._botMove(pion_bot))
-        
+
     def _botMove(self, pion_bot):
         destination_pion = self.__algorithmes.getPlacementBot(pion_bot)
         self.gererClic(bot=destination_pion)

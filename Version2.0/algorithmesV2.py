@@ -23,7 +23,9 @@ class Algorithmes:
             nom_fichier = self.__fichier_personnalise
         else :
             if self._taille_plateau not in tailles_autorisees:
-                raise ValueError(f"Taille de plateau invalide : {self._taille_plateau}. Choisir parmi {tailles_autorisees}.")
+                raise ValueError(f"Taille de plateau invalide :\
+                                {self._taille_plateau}. Choisir parmi \
+                                    {tailles_autorisees}.")
             dico = {
                 6: "six",
                 8: "huit",
@@ -90,7 +92,7 @@ class Algorithmes:
             return 2
         elif self._joueur == 2:
             return 1
-        
+
 
     def pionPeutBouger(self, coordonnees):
         x0, y0 = coordonnees
@@ -124,7 +126,8 @@ class Algorithmes:
 
         for dx, dy in directions:
             x, y = x0 + dx, y0 + dy
-            while 0 <= x < self._taille_plateau and 0 <= y < self._taille_plateau:
+            while 0 <= x < self._taille_plateau \
+                and 0 <= y < self._taille_plateau:
                 if self._plateau[y][x] != 0:
                     break
                 cases_possibles.append((x, y))
@@ -145,7 +148,8 @@ class Algorithmes:
 
         for dx, dy in directions:
             x, y = x0 + dx, y0 + dy
-            while 0 <= x < self._taille_plateau and 0 <= y < self._taille_plateau:
+            while 0 <= x < self._taille_plateau \
+                and 0 <= y < self._taille_plateau:
                 if self._plateau[y][x] !=0:
                     break
                 tirs_possibles.append((x, y))
@@ -200,7 +204,7 @@ class Algorithmes:
             elif nb_mouv_j2 > 0:
                 self.__gagnant = autreJoueur
             return False
-        
+
         return True
 
 
@@ -252,8 +256,10 @@ class AlgorithmesV2(Algorithmes):
 
         for dx, dy in directions:
             x, y = x0 + dx, y0 + dy
-            while 0 <= x < self._taille_plateau and 0 <= y < self._taille_plateau:
-                if self._plateau[y][x] == 3 - self._joueur or self._plateau[y][x] == self._joueur:
+            while 0 <= x < self._taille_plateau \
+                and 0 <= y < self._taille_plateau:
+                if self._plateau[y][x] == 3 - self._joueur \
+                    or self._plateau[y][x] == self._joueur:
                     cases_possibles.append((x, y))
                     break
                 elif self._plateau[y][x] == 3:

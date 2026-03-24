@@ -38,3 +38,18 @@
 
 ## A faire :
      - Nettoyage final du code
+
+
+Diapo :
+Bout de code important :
+initPlateau#
+affichage plateau#
+getCasesPossibles V1 -> Utile pour Pion et Fleche dans v1#
+getCasesPossibles V2 -> Utile pour Pion uniquement dans v2#
+getTirsPossibles -> V1 existe pas, utile dans V2 pour les fleche#
+pionPeutBouger V1
+pionPeutBouger V2
+
+#previsualisation 
+#son 
+bot

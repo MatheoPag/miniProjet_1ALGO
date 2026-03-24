@@ -166,13 +166,18 @@ class Jeu:
 
                 start_r = (col*taille_case, ligne*taille_case)
                 end_r = (start_r[0]+taille_case, start_r[1]+taille_case)
-                self.__canvas.create_rectangle(start_r[0]+1, start_r[1]+1, end_r[0], end_r[1], fill=self.beige, outline="#B7B7B7")
+                self.__canvas.create_rectangle(
+                    start_r[0]+1, start_r[1]+1, 
+                    end_r[0], end_r[1], 
+                    fill=self.beige, outline="#B7B7B7")
                 centre_x = start_r[0] + taille_case / 2
                 centre_y = start_r[1] + taille_case / 2
 
                 if case in [1, 2]: 
                     dico_chemin = {1: "images/head-pit.png", 2:"images/head-darkpit.png"}
-                    image = Image.open(dico_chemin[case]).resize((taille_case - 4, taille_case - 4)) 
+                    image = Image.open(dico_chemin[case]).resize(
+                        (taille_case - 4, taille_case - 4)
+                        ) 
                     img_tk = ImageTk.PhotoImage(image)
                     self.images_cache.append(img_tk)
                     self.__canvas.create_image(
@@ -182,7 +187,9 @@ class Jeu:
                     )
 
                 if case == 3:
-                    image = Image.open("images/nuage.png").resize((taille_case - 4, taille_case - 4)) 
+                    image = Image.open("images/nuage.png").resize(
+                        (taille_case - 4, taille_case - 4)
+                        ) 
                     img_tk = ImageTk.PhotoImage(image)
                     self.images_cache.append(img_tk)
                     self.__canvas.create_image(
@@ -239,7 +246,10 @@ class Jeu:
                     couleur = '#4191c3'
                 elif self.__algorithmes._joueur == 2:
                     couleur = '#683f8f'
-                self.__canvas.create_oval(x1, y1, x2, y2, fill=couleur, outline='', tags="possible")
+                self.__canvas.create_oval(
+                    x1, y1, x2, y2, 
+                    fill=couleur, outline='', 
+                    tags="possible")
 
 
     def dessinerSelection(self, coordonnees):
